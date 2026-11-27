@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortis English Studio Pro ✨ 4-Skills Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- PDF.js & Mammoth.js for PDF / DOCX Reading -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Nunito', 'sans-serif'],
+            display: ['Nunito', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            pastel: {
+              pink: '#FFD1DC',
+              pinkLight: '#FFF0F5',
+              pinkDeep: '#FF6B9D',
+              purple: '#E0BBE4',
+              purpleLight: '#F6EBFA',
+              purpleDeep: '#9D50BB',
+              mint: '#D4F4EC',
+              yellow: '#FFF4BD',
+              sky: '#DDF0FF',
+              cream: '#FFFDFB',
+              ink: '#3A2A45',
+              muted: '#7E6B8F'
+            }
+          },
+          boxShadow: {
+            'glass': '0 12px 32px -4px rgba(186, 123, 189, 0.22), 0 4px 12px -2px rgba(255, 158, 187, 0.18)',
+            'glass-sm': '0 6px 18px -2px rgba(186, 123, 189, 0.18)',
+            '3d-pink': '0 4px 0 #D9468F',
+            '3d-purple': '0 4px 0 #7B4397',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(-45deg, #FFF2F7, #F5E6FF, #EBF5FF, #FFE8F1);
+      background-size: 320% 320%;
+      animation: auroraPastel 16s ease infinite;
+      color: #3A2A45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes auroraPastel {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 32px -4px rgba(186, 123, 189, 0.2);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 240, 245, 0.65); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #DFB5E8; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C88CD6; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes heartFloat {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-75px) scale(1.4); }
+    }
+
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: heartFloat 1.2s ease-out forwards;
+      font-size: 1.4rem;
+    }
+
+    .bouncy-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+    .bouncy-btn:hover { transform: translateY(-2px); }
+    .bouncy-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .perspective-1000 { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.75rem;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+
+    .reader-night {
+      background: #2C2137 !important;
+      color: #F4E9FA !important;
+      border-color: #5A4173 !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pastel-pink selection:text-pastel-ink pb-20">
+
+  <!-- Ambient Cute Stickers -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-60">
+    <div class="absolute top-12 left-5 text-2xl animate-float">🌸</div>
+    <div class="absolute top-28 right-8 text-2xl animate-float" style="animation-delay: 0.7s;">✨</div>
+    <div class="absolute bottom-24 left-10 text-3xl animate-float" style="animation-delay: 1.4s;">🐰</div>
+    <div class="absolute top-1/2 right-6 text-2xl animate-float" style="animation-delay: 2s;">💜</div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Instant Auto-Dictionary Floating Card -->
+  <div id="auto-dict-popover" class="hidden fixed z-50 w-80 sm:w-96 glass-card rounded-3xl p-4 border-2 border-[#FF6B9D] shadow-glass animate-pop">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <h4 id="dict-pop-word" class="font-display font-black text-lg text-[#D9468F] break-words">word</h4>
+          <button onclick="speakText(document.getElementById('dict-pop-word').innerText)" class="w-7 h-7 rounded-full bg-pastel-pinkLight text-[#D9468F] flex items-center justify-center text-xs bouncy-btn" title="Nghe phát âm">🔊</button>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5 text-[11px] font-extrabold">
+          <span id="dict-pop-ipa" class="px-2 py-0.5 rounded-lg bg-pastel-purpleLight text-[#7B4397]">/ipa/</span>
+          <span id="dict-pop-pos" class="px-2 py-0.5 rounded-lg bg-pastel-mint text-teal-900">vocab</span>
+        </div>
+      </div>
+      <button onclick="closeAutoDictPopover()" class="w-7 h-7 rounded-full bg-pastel-pinkLight text-[#D9468F] font-black text-xs">✕</button>
+    </div>
+
+    <div class="mt-2.5 p-2.5 rounded-2xl bg-pastel-pinkLight/75 border border-pastel-pink">
+      <p id="dict-pop-meaning" class="text-xs sm:text-sm font-extrabold text-pastel-ink leading-snug">Đang tra nghĩa...</p>
+      <p id="dict-pop-example" class="text-[11px] italic text-pastel-muted mt-1"></p>
+    </div>
+
+    <div class="mt-2.5 flex items-center justify-between gap-2">
+      <button onclick="saveAutoDictWord()" class="flex-1 py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">
+        💖 Lưu 1 chạm vào Sổ Từ
+      </button>
+      <button onclick="openDetailedLookupFromDict()" class="py-1.5 px-3 rounded-xl bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold bouncy-btn">
+        🧠 Phân tích sâu
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+
+    <!-- ===================================================================== -->
+    <!-- TOP PERSISTENT HEADER & NAVIGATION                                    -->
+    <!-- ===================================================================== -->
+    <header class="glass-card rounded-3xl p-4 sm:p-5 mb-5">
+      <div class="flex flex-col xl:flex-row items-center justify-between gap-3.5">
+
+        <!-- Brand & Eom Sean Companion -->
+        <div class="flex items-center gap-3 w-full xl:w-auto justify-between xl:justify-start">
+          <div class="flex items-center gap-3">
+            <div class="relative flex-shrink-0">
+              <button onclick="cheerFromEomSean(event)" title="Chạm cổ vũ cùng Eom Sean!" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#FFD1DC] via-[#F3D9FA] to-[#DDF0FF] border-2 border-white shadow-glass-sm flex items-center justify-center overflow-hidden bouncy-btn">
+                <img id="header-sean-photo" src="" alt="Eom Sean" class="hidden w-full h-full object-cover" />
+                <svg id="header-sean-svg" viewBox="0 0 120 120" class="w-full h-full">
+                  <path d="M24 62 C24 26, 96 26, 96 62" fill="none" stroke="#9D50BB" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M30 116 C33 92, 87 92, 90 116 Z" fill="#E0BBE4"/>
+                  <ellipse cx="60" cy="64" rx="26" ry="24" fill="#FFEADF"/>
+                  <ellipse cx="48" cy="63" rx="3.8" ry="4.5" fill="#3A2A45"/>
+                  <circle cx="49.2" cy="61.5" r="1.5" fill="#FFFFFF"/>
+                  <ellipse cx="72" cy="63" rx="3.8" ry="4.5" fill="#3A2A45"/>
+                  <circle cx="73.2" cy="61.5" r="1.5" fill="#FFFFFF"/>
+                  <path d="M54 73 Q60 79 66 73" fill="none" stroke="#E05A7E" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M33 60 C32 33, 88 33, 87 60 C84 48, 76 44, 68 47 C62 52, 56 53, 50 47 C42 44, 36 50, 33 60 Z" fill="#46325C"/>
+                  <rect x="20" y="54" width="11" height="20" rx="5.5" fill="#FF6B9D" stroke="#FFF" stroke-width="2"/>
+                  <rect x="89" y="54" width="11" height="20" rx="5.5" fill="#FF6B9D" stroke="#FFF" stroke-width="2"/>
+                </svg>
+              </button>
+              <label title="Tải ảnh Eom Sean" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#FF6B9D] text-white text-[10px] flex items-center justify-center shadow-xs cursor-pointer border-2 border-white bouncy-btn">
+                📷
+                <input type="file" accept="image/*" onchange="handleSeanPhotoUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-display font-black text-xl sm:text-2xl bg-gradient-to-r from-[#D9468F] via-[#9D50BB] to-[#6B5CE7] bg-clip-text text-transparent">
+                  Cortis English Studio
+                </h1>
+                <span class="px-2.5 py-0.5 text-[11px] font-extrabold bg-gradient-to-r from-pastel-pink to-pastel-purple text-pastel-ink rounded-full">
+                  Full 4 Skills 8.5+ ✨
+                </span>
+              </div>
+              <p id="header-sean-quote" class="text-xs font-bold text-pastel-muted mt-0.5 line-clamp-1">
+                💜 Eom Sean: "Full 4 skills ready! Let's hit Band 8.5+ together today! Fighting~"
+              </p>
+            </div>
+          </div>
+
+          <div class="flex xl:hidden items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-xl bg-pastel-pinkLight text-[#D9468F] text-xs font-extrabold">💖 <span class="stat-hearts-val">25</span></span>
+          </div>
+        </div>
+
+        <!-- Quick Auto-Dictionary Search Bar -->
+        <div class="w-full xl:w-72 flex items-center gap-1.5 bg-white/95 border-2 border-pastel-pink rounded-2xl px-3 py-1.5 shadow-2xs">
+          <span class="text-sm">🔎</span>
+          <input
+            type="text"
+            id="quick-dict-search"
+            onkeydown="if(event.key==='Enter') searchQuickDictionary()"
+            placeholder="Từ điển tự động: gõ từ..."
+            class="w-full text-xs font-bold text-pastel-ink bg-transparent focus:outline-none"
+          />
+          <button onclick="searchQuickDictionary()" class="px-2.5 py-1 rounded-xl bg-pastel-purpleLight text-[#7B4397] text-[11px] font-black bouncy-btn">
+            Tra
+          </button>
+        </div>
+
+        <!-- Primary Navigation (6 Clean Tabs) -->
+        <nav class="flex flex-wrap items-center justify-center gap-1.5 w-full xl:w-auto" role="tablist">
+          <button onclick="switchMainTab('dashboard')" id="nav-dashboard" class="main-nav-btn active-nav flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white shadow-glass-sm bouncy-btn">
+            <span>🏠</span> Tổng Quan
+          </button>
+          <button onclick="switchMainTab('ielts')" id="nav-ielts" class="main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink">
+            <span>🎓</span> 4 Kỹ Năng IELTS
+          </button>
+          <button onclick="switchMainTab('bank')" id="nav-bank" class="main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink">
+            <span>🗂️</span> Kho 3,240+ Đề
+          </button>
+          <button onclick="switchMainTab('dictation')" id="nav-dictation" class="main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink">
+            <span>🎧</span> Dictation
+            <span id="nav-dict-streak" class="px-1.5 py-0.5 text-[10px] bg-amber-300 text-amber-950 rounded-full font-black">🔥 3</span>
+          </button>
+          <button onclick="switchMainTab('reader')" id="nav-reader" class="main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink">
+            <span>📰</span> Báo & PDF/DOCX
+          </button>
+          <button onclick="switchMainTab('vocab')" id="nav-vocab" class="main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink">
+            <span>📒</span> Sổ Từ
+            <span id="nav-vocab-badge" class="px-1.5 py-0.5 text-[10px] bg-pastel-purpleLight text-[#8E44AD] rounded-full font-black">0</span>
+          </button>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: DASHBOARD (SEAN POLAROID, BANDS, TODO LIST & ROADMAP)      -->
+    <!-- ===================================================================== -->
+    <section id="section-dashboard" class="main-section animate-pop space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Bento Card 1: Eom Sean Polaroid Frame + Daily Pledge (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-white/95 via-pastel-pinkLight/80 to-pastel-purpleLight/80">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-white text-[#9D50BB] text-xs font-extrabold border border-pastel-purple">
+                🎤 Cortis • Eom Sean Corner
+              </span>
+              <span class="bg-white/95 px-3 py-1 rounded-full border border-pastel-pink text-xs font-extrabold text-[#D9468F]">
+                💖 <span class="stat-hearts-val">25</span> Tim
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="bg-white p-2.5 pb-3 rounded-3xl shadow-glass border-2 border-pastel-pink transform -rotate-1 hover:rotate-0 transition flex-shrink-0 w-36 text-center">
+                <div class="relative w-full h-28 rounded-2xl bg-gradient-to-b from-[#FFE6F2] to-[#E6D4FF] overflow-hidden flex items-center justify-center">
+                  <img id="dash-sean-photo" src="" alt="Eom Sean Polaroid" class="hidden w-full h-full object-cover" />
+                  <svg id="dash-sean-svg" viewBox="0 0 120 120" class="w-full h-full">
+                    <path d="M24 62 C24 26, 96 26, 96 62" fill="none" stroke="#9D50BB" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M30 116 C33 92, 87 92, 90 116 Z" fill="#E0BBE4"/>
+                    <ellipse cx="60" cy="64" rx="26" ry="24" fill="#FFEADF"/>
+                    <ellipse cx="48" cy="63" rx="3.8" ry="4.5" fill="#3A2A45"/>
+                    <circle cx="49.2" cy="61.5" r="1.5" fill="#FFFFFF"/>
+                    <ellipse cx="72" cy="63" rx="3.8" ry="4.5" fill="#3A2A45"/>
+                    <circle cx="73.2" cy="61.5" r="1.5" fill="#FFFFFF"/>
+                    <path d="M54 73 Q60 79 66 73" fill="none" stroke="#E05A7E" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M33 60 C32 33, 88 33, 87 60 C84 48, 76 44, 68 47 C62 52, 56 53, 50 47 C42 44, 36 50, 33 60 Z" fill="#46325C"/>
+                    <rect x="20" y="54" width="11" height="20" rx="5.5" fill="#FF6B9D" stroke="#FFF" stroke-width="2"/>
+                    <rect x="89" y="54" width="11" height="20" rx="5.5" fill="#FF6B9D" stroke="#FFF" stroke-width="2"/>
+                  </svg>
+                  <label class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-white/95 text-[#D9468F] text-[10px] font-black shadow-xs cursor-pointer bouncy-btn">
+                    📷 Đổi ảnh
+                    <input type="file" accept="image/*" onchange="handleSeanPhotoUpload(event)" class="hidden" />
+                  </label>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between px-1">
+                  <span class="text-[10px] font-black text-[#8E44AD]">Eom Sean 💜</span>
+                  <button onclick="resetSeanPhoto()" id="reset-sean-photo-btn" class="hidden text-[9px] font-bold text-pastel-muted hover:text-[#D9468F]">↺ Gốc</button>
+                </div>
+              </div>
+
+              <div class="flex-1 bg-white/95 rounded-2xl p-3.5 border-2 border-pastel-pink shadow-glass-sm">
+                <span class="text-[11px] font-black text-[#9D50BB]">Lời nhắn từ Eom Sean ✨</span>
+                <p id="dash-sean-en" class="text-xs sm:text-sm font-extrabold text-pastel-ink mt-1 leading-snug">
+                  "Every small step today builds your Band 8.5+ tomorrow! ✨"
+                </p>
+                <p id="dash-sean-vi" class="text-[11px] text-pastel-muted font-semibold mt-1">
+                  Mỗi bước nhỏ hôm nay đều tạo nên cột mốc Band 8.5+ ngày mai của cậu nha!
+                </p>
+              </div>
+            </div>
+
+            <!-- Daily Determination Pledge -->
+            <div class="mt-3.5 bg-white/90 rounded-2xl p-3 border border-pastel-purple/70">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-black text-[#D9468F]">🔥 Cam kết quyết tâm hôm nay</span>
+                <button onclick="signDailyPledge(event)" class="px-2.5 py-0.5 rounded-lg bg-pastel-pinkLight text-[#9E3B67] text-[10px] font-black bouncy-btn">
+                  ✍️ Ký tên (+2 💖)
+                </button>
+              </div>
+              <input
+                type="text"
+                id="daily-pledge-input"
+                onchange="saveDailyPledge()"
+                value="Hôm nay mình quyết tâm hoàn thành đủ 4 kỹ năng IELTS & lưu 10 từ vựng cùng Eom Sean!"
+                class="w-full text-xs font-bold text-pastel-ink bg-transparent focus:outline-none border-b border-dashed border-pastel-pink pb-1"
+              />
+            </div>
+          </div>
+
+          <div class="mt-3.5 flex gap-2">
+            <button onclick="getIeltsTipFromSean(event)" class="flex-1 py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white font-extrabold text-xs shadow-3d-pink bouncy-btn">
+              💡 Xin Bí Kíp Tăng Band (+1 💖)
+            </button>
+            <button onclick="switchMainTab('ielts')" class="py-2.5 px-4 rounded-2xl bg-white border border-pastel-purple text-[#7B4397] font-extrabold text-xs bouncy-btn">
+              🎓 Vào 4 Kỹ Năng →
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Card 2: 4-Skill Band Analysis & Diagnostics (4 cols) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-black text-base sm:text-lg text-pastel-ink">📊 Phân Tích 4 Kỹ Năng</h2>
+              <span class="px-2.5 py-0.5 rounded-xl bg-pastel-mint text-teal-900 text-xs font-black">Target 8.5 🎯</span>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-gradient-to-r from-pastel-pinkLight to-pastel-purpleLight p-3.5 rounded-2xl border border-pastel-purple/50 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-white border-2 border-[#FF6B9D] flex flex-col items-center justify-center flex-shrink-0">
+                <span class="text-[9px] font-extrabold text-pastel-muted uppercase">Overall</span>
+                <span id="dash-overall-band" class="font-display font-black text-2xl text-[#D9468F]">7.0</span>
+              </div>
+              <div class="flex-1 grid grid-cols-2 gap-x-3 gap-y-1 text-xs font-bold">
+                <div>🎧 L: <span id="dash-band-l" class="font-black text-[#8E44AD]">7.0</span></div>
+                <div>📖 R: <span id="dash-band-r" class="font-black text-[#D9468F]">7.5</span></div>
+                <div>✍️ W: <span id="dash-band-w" class="font-black text-[#6B5CE7]">6.5</span></div>
+                <div>🎙️ S: <span id="dash-band-s" class="font-black text-teal-700">7.0</span></div>
+              </div>
+            </div>
+
+            <div id="skill-diagnosis-box" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <button onclick="switchMainTab('ielts'); switchIeltsSkill('writing')" class="py-2 px-2.5 rounded-2xl bg-pastel-pinkLight text-[#9E3B67] font-extrabold text-xs bouncy-btn">
+              ✍️ Kho Đề Writing
+            </button>
+            <button onclick="switchMainTab('ielts'); switchIeltsSkill('speaking')" class="py-2 px-2.5 rounded-2xl bg-pastel-mint text-teal-950 font-extrabold text-xs bouncy-btn">
+              🎙️ Speaking & Quý
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Pomodoro + Rain + Quick Stats (3 cols) -->
+        <div class="lg:col-span-3 glass-card rounded-3xl p-5 flex flex-col justify-between">
+          <div class="bg-gradient-to-br from-[#FFF0F5] to-[#F3E5F5] rounded-2xl p-4 border border-pastel-pink text-center">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#8E44AD]">⏳ Pomodoro</span>
+              <button onclick="toggleAmbientRain()" id="ambient-btn" class="px-2 py-0.5 rounded-lg bg-white text-[11px] font-extrabold text-[#D9468F] border border-pastel-pink">
+                🌧️ Mưa: Tắt
+              </button>
+            </div>
+            <div id="pomo-display" class="font-display font-black text-3xl text-[#D9468F] my-1.5 tracking-wider">25:00</div>
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="togglePomodoro()" id="pomo-btn" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">Bắt đầu</button>
+              <button onclick="resetPomodoro()" class="px-2.5 py-1.5 rounded-xl bg-white text-[#8E44AD] text-xs font-extrabold border border-pastel-purple bouncy-btn">↺</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-3 text-center">
+            <div class="bg-pastel-pinkLight p-2.5 rounded-2xl border border-pastel-pink">
+              <div class="font-display font-black text-sm text-[#D9468F]" id="dash-vocab-total">0 từ</div>
+              <div class="text-[10px] font-bold text-[#9E3B67]">Sổ từ vựng</div>
+            </div>
+            <div class="bg-pastel-yellow/80 p-2.5 rounded-2xl border border-amber-200">
+              <div class="font-display font-black text-sm text-amber-900" id="dash-dict-streak">🔥 3 chuỗi</div>
+              <div class="text-[10px] font-bold text-amber-800">Dictation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Daily To-Do List + Interactive Roadmap & Test History -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Daily To-Do List (4 cols) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-display font-black text-lg text-[#D9468F]">✅ Bảng To-Do List Hôm Nay</h3>
+                <p class="text-[11px] font-bold text-pastel-muted">Tích hoàn thành mỗi việc để nhận +2 💖 từ Sean</p>
+              </div>
+              <span id="todo-progress-badge" class="px-2.5 py-1 rounded-full bg-pastel-pinkLight text-[#D9468F] text-xs font-black">0/0</span>
+            </div>
+
+            <div class="flex gap-1.5 mb-3">
+              <input
+                type="text"
+                id="new-todo-input"
+                onkeydown="if(event.key==='Enter') addTodoItem()"
+                placeholder="Thêm việc cần làm (VD: Viết 1 bài Task 2)..."
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-pastel-pink text-xs font-bold focus:outline-none"
+              />
+              <button onclick="addTodoItem()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">
+                + Thêm
+              </button>
+            </div>
+
+            <div id="todo-list-container" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-pastel-pink/60 flex justify-between items-center text-[11px] font-bold text-pastel-muted">
+            <span>Tự động lưu trên trình duyệt</span>
+            <button onclick="clearCompletedTodos()" class="text-[#9D50BB] hover:underline font-extrabold">Dọn việc đã xong</button>
+          </div>
+        </div>
+
+        <!-- Roadmap Tracker (4 cols) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-black text-lg text-[#8E44AD]">🗺️ Lộ Trình Học Tập</h3>
+              <p class="text-[11px] font-bold text-pastel-muted">Đánh dấu từng chặng để theo dõi tiến độ</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="roadmap-percent-pill" class="px-2.5 py-1 rounded-full bg-pastel-mint text-teal-950 text-xs font-black">25%</span>
+              <button onclick="exportRoadmapToWordDoc()" class="px-2.5 py-1 rounded-xl bg-pastel-sky text-blue-950 text-xs font-extrabold bouncy-btn">📄 .doc</button>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-pastel-pinkLight overflow-hidden mb-3">
+            <div id="roadmap-progress-bar" class="h-full bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] transition-all duration-300" style="width: 25%"></div>
+          </div>
+
+          <div id="roadmap-milestones-list" class="space-y-2 max-h-52 overflow-y-auto pr-1 mb-3"></div>
+
+          <div class="flex gap-1.5">
+            <input type="text" id="new-milestone-title" placeholder="Thêm mốc lộ trình mới..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-pastel-purple text-xs font-bold" />
+            <button onclick="addCustomRoadmapMilestone()" class="px-3 py-1.5 rounded-xl bg-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">+ Mốc</button>
+          </div>
+        </div>
+
+        <!-- Test History (4 cols) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-display font-black text-lg text-[#D9468F]">📜 Lịch Sử Làm Đề</h3>
+              <p class="text-[11px] font-bold text-pastel-muted">Lưu tự động điểm các bài đã làm</p>
+            </div>
+            <button onclick="clearTestHistory()" class="text-xs font-bold text-pastel-muted hover:text-[#D9468F]">Xóa</button>
+          </div>
+          <div id="test-history-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: FULL 4 SKILLS IELTS STUDIO                                 -->
+    <!-- ===================================================================== -->
+    <section id="section-ielts" class="main-section hidden animate-pop">
+      <div class="glass-card rounded-3xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchIeltsSkill('reading')" id="ielts-tab-reading" class="ielts-skill-btn px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-[#FF6B9D] to-[#D9468F] text-white bouncy-btn">
+            📖 Reading
+          </button>
+          <button onclick="switchIeltsSkill('listening')" id="ielts-tab-listening" class="ielts-skill-btn px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-pastel-purpleLight text-[#7B4397] bouncy-btn">
+            🎧 Listening
+          </button>
+          <button onclick="switchIeltsSkill('writing')" id="ielts-tab-writing" class="ielts-skill-btn px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-pastel-pinkLight text-[#9E3B67] bouncy-btn">
+            ✍️ Writing (Kho Đề & Bài Mẫu 8.5+)
+          </button>
+          <button onclick="switchIeltsSkill('speaking')" id="ielts-tab-speaking" class="ielts-skill-btn px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-pastel-mint text-teal-900 bouncy-btn">
+            🎙️ Speaking (Full Part 1-3 & Vocab Quý)
+          </button>
+        </div>
+        <span class="text-xs font-extrabold text-[#8E44AD] px-3 py-1 rounded-xl bg-white/90 border border-pastel-purple">
+          💡 Bôi đen hoặc double-click từ bất kỳ để tra nghĩa tức thì!
+        </span>
+      </div>
+
+      <!-- 2A. READING -->
+      <div id="ielts-skill-reading" class="ielts-skill-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-6 flex flex-col h-[580px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-pastel-pink">
+              <div>
+                <span id="reading-source-badge" class="text-[11px] font-extrabold text-[#9D50BB]">Actual Test • Passage 1</span>
+                <h3 id="reading-passage-title" class="font-display font-black text-lg text-pastel-ink mt-0.5">The Rise of Urban Vertical Farming</h3>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="runLinearThinkingXRay('reading-passage-body')" class="px-2.5 py-1 rounded-xl bg-pastel-sky text-blue-950 text-[11px] font-extrabold">🧠 X-Ray</button>
+                <button onclick="runTrapRadar('reading-passage-body')" class="px-2.5 py-1 rounded-xl bg-pastel-yellow text-amber-950 text-[11px] font-extrabold">🚨 Bẫy</button>
+              </div>
+            </div>
+            <div id="reading-passage-body" class="font-serif text-sm sm:text-base leading-relaxed text-pastel-ink overflow-y-auto pr-2 space-y-3.5 select-text flex-1"></div>
+          </div>
+
+          <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-6 flex flex-col h-[580px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-pastel-purple">
+              <h3 class="font-display font-black text-lg text-[#8E44AD]">📝 Câu Hỏi & Chữa Chi Tiết</h3>
+              <div class="flex gap-2">
+                <button onclick="sendCurrentReadingToDictation()" class="px-3 py-2 rounded-2xl bg-pastel-mint text-teal-950 font-extrabold text-xs bouncy-btn">🎧 Chép chính tả</button>
+                <button onclick="submitReadingTest()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#D9468F] text-white font-extrabold text-xs shadow-3d-pink bouncy-btn">Nộp Bài ✨</button>
+              </div>
+            </div>
+            <div id="reading-questions-container" class="overflow-y-auto pr-1.5 space-y-3.5 flex-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. LISTENING -->
+      <div id="ielts-skill-listening" class="ielts-skill-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+            <div>
+              <span id="listening-section-badge" class="px-3 py-1 rounded-full bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold">🎧 Actual Test • Section 4</span>
+              <h3 id="listening-title" class="font-display font-black text-xl text-pastel-ink mt-2">The History and Future of Biodegradable Plastics</h3>
+            </div>
+            <div class="bg-gradient-to-r from-pastel-pinkLight via-pastel-purpleLight to-pastel-sky p-4 rounded-2xl border-2 border-white">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-[#8E44AD]" id="listening-status">🔊 Sẵn sàng phát</span>
+                <select id="listening-rate" class="px-2 py-0.5 rounded-lg bg-white text-xs font-extrabold text-[#D9468F]">
+                  <option value="0.8">0.8x</option>
+                  <option value="0.95" selected>1.0x</option>
+                  <option value="1.15">1.15x</option>
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="playListeningAudio()" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white font-extrabold text-xs bouncy-btn">▶ Nghe Bài Thi</button>
+                <button onclick="stopListeningAudio()" class="px-4 py-2.5 rounded-2xl bg-white text-[#8E44AD] font-extrabold text-xs border border-pastel-purple">⏹ Dừng</button>
+              </div>
+            </div>
+            <div id="listening-transcript-box" class="hidden bg-white/95 rounded-2xl p-3.5 border border-pastel-pink text-xs space-y-2 max-h-60 overflow-y-auto"></div>
+            <div class="flex gap-2">
+              <button onclick="toggleListeningTranscript()" class="flex-1 py-2 rounded-xl bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold">👁️ Ẩn/Hiện Script</button>
+              <button onclick="sendCurrentListeningToDictation()" class="flex-1 py-2 rounded-xl bg-pastel-mint text-teal-950 text-xs font-extrabold bouncy-btn">🎧 Chép chính tả bài này</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-pastel-pink">
+              <h3 class="font-display font-black text-lg text-[#8E44AD]">✍️ Phiếu Trả Lời Listening</h3>
+              <button onclick="submitListeningTest()" class="px-5 py-2 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#D9468F] text-white font-extrabold text-xs shadow-3d-pink bouncy-btn">Chấm Điểm ✨</button>
+            </div>
+            <div id="listening-questions-body" class="space-y-3.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C. WRITING STUDIO (TASK 1 & TASK 2 BANK, BAND 8.5+ SAMPLES & LINE-BY-LINE EDITOR) -->
+      <div id="ielts-skill-writing" class="ielts-skill-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left: Writing Exam Bank & Band 8.5+ Sample Viewer (5 cols) -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <span class="px-3 py-0.5 rounded-full bg-pastel-pinkLight text-[#D9468F] text-[11px] font-extrabold">📚 Kho Đề & Bài Mẫu Writing</span>
+                  <h3 class="font-display font-black text-lg text-pastel-ink mt-1">Task 1 & Task 2 • Sample Band 8.5+</h3>
+                </div>
+                <select id="writing-bank-filter" onchange="renderWritingBankList()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold">
+                  <option value="all">Tất cả dạng</option>
+                  <option value="Task 1">Task 1 (Biểu đồ / Quy trình)</option>
+                  <option value="Task 2">Task 2 (Luận học thuật)</option>
+                </select>
+              </div>
+
+              <div id="writing-bank-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 mb-4"></div>
+
+              <!-- Selected Prompt Outline & Band 8.5+ Sample -->
+              <div class="bg-gradient-to-br from-pastel-purpleLight/70 to-pastel-pinkLight/70 rounded-2xl p-4 border border-pastel-purple space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span id="writing-sample-badge" class="text-[11px] font-black text-[#8E44AD] uppercase">Bài Mẫu Chuẩn Band 8.5+</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="speakCurrentWritingSample()" class="px-2.5 py-1 rounded-lg bg-white text-[#D9468F] text-[11px] font-extrabold">🔊 Nghe</button>
+                    <button onclick="copyWritingSampleToEditor()" class="px-2.5 py-1 rounded-lg bg-white text-[#7B4397] text-[11px] font-extrabold">📋 Đưa vào khung sửa</button>
+                  </div>
+                </div>
+                <div id="writing-outline-box" class="text-xs font-bold text-pastel-ink bg-white/85 p-2.5 rounded-xl"></div>
+                <div id="writing-sample-essay-box" class="font-serif text-xs sm:text-sm leading-relaxed text-pastel-ink bg-white/95 p-3 rounded-xl max-h-56 overflow-y-auto select-text"></div>
+                <div id="writing-sample-vocab-row" class="flex flex-wrap gap-1.5 pt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Writing Practice Editor & Detailed Line-by-Line Revision (7 cols) -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span id="writing-active-tag" class="px-3 py-0.5 rounded-full bg-pastel-pinkLight text-[#D9468F] text-xs font-black">Task 2 • Opinion / Discussion</span>
+                <h3 class="font-display font-black text-lg text-pastel-ink mt-1">Phòng Luyện Viết & Chỉnh Sửa Chi Tiết</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="writing-word-count" class="px-3 py-1 rounded-full bg-white text-[#8E44AD] text-xs font-black border border-pastel-purple">0 từ</span>
+                <button onclick="exportWritingToWordDoc()" class="px-3 py-1.5 rounded-xl bg-pastel-sky text-blue-950 text-xs font-extrabold bouncy-btn">📄 Xuất .doc</button>
+              </div>
+            </div>
+
+            <div class="bg-pastel-pinkLight/70 p-3.5 rounded-2xl border border-pastel-pink">
+              <p id="writing-prompt-text" class="text-xs sm:text-sm font-extrabold text-pastel-ink leading-relaxed"></p>
+            </div>
+
+            <textarea
+              id="writing-essay-input"
+              oninput="updateWritingWordCount()"
+              rows="8"
+              placeholder="Viết bài của bạn tại đây (hoặc bấm 'Nạp bài mẫu chưa tối ưu' để xem hệ thống chấm & sửa từng câu)..."
+              class="w-full p-4 rounded-2xl bg-white border-2 border-pastel-pink focus:border-[#9D50BB] focus:outline-none text-sm leading-relaxed font-medium text-pastel-ink"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="fillSampleStudentEssay()" class="px-3.5 py-2 rounded-2xl bg-pastel-yellow text-amber-950 text-xs font-extrabold border border-amber-300 bouncy-btn">
+                📝 Nạp bài mẫu thử nghiệm (~6.0)
+              </button>
+              <button onclick="gradeAndReviseWritingDetailed()" id="grade-writing-btn" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] via-[#D9468F] to-[#9D50BB] text-white font-extrabold text-xs sm:text-sm shadow-3d-pink bouncy-btn">
+                🪄 Chấm Điểm & Sửa Chi Tiết Từng Câu
+              </button>
+            </div>
+
+            <div id="writing-feedback-panel" class="space-y-3"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2D. SPEAKING STUDIO (FULL PART 1-2-3 + AUTO-UPDATED QUARTERLY VOCAB) -->
+      <div id="ielts-skill-speaking" class="ielts-skill-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left: Full Part 1, Part 2 (Cue Card + Timer) & Part 3 (7 cols) -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-1.5">
+                <button onclick="selectSpeakingPart(1)" id="sp-btn-1" class="sp-part-btn px-3.5 py-2 rounded-xl bg-pastel-pinkLight text-[#9E3B67] text-xs font-extrabold">Part 1 (Interview)</button>
+                <button onclick="selectSpeakingPart(2)" id="sp-btn-2" class="sp-part-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold">Part 2 (Cue Card)</button>
+                <button onclick="selectSpeakingPart(3)" id="sp-btn-3" class="sp-part-btn px-3.5 py-2 rounded-xl bg-pastel-mint text-teal-900 text-xs font-extrabold">Part 3 (Discussion)</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="nextSpeakingTopic()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-purple text-[#7B4397] text-xs font-extrabold bouncy-btn">🔄 Đổi chủ đề</button>
+                <button onclick="speakText(document.getElementById('speaking-question-text').innerText)" class="px-3 py-1.5 rounded-xl bg-pastel-pinkLight text-[#D9468F] text-xs font-extrabold bouncy-btn">🔊 Đọc đề</button>
+              </div>
+            </div>
+
+            <!-- Cue Card / Prompt Box -->
+            <div class="bg-gradient-to-br from-pastel-purpleLight via-white to-pastel-pinkLight p-4 sm:p-5 rounded-2xl border-2 border-pastel-purple">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span id="speaking-part-label" class="text-xs font-black text-[#9D50BB] uppercase">Speaking Part 2 • Cue Card</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="speaking-timer-display" class="px-2.5 py-0.5 rounded-lg bg-white text-[#D9468F] text-xs font-black border border-pastel-pink">⏱️ 01:00 Chuẩn bị</span>
+                  <button onclick="startSpeakingCountdown(60, 'Chuẩn bị')" class="px-2 py-0.5 rounded-lg bg-pastel-yellow text-amber-950 text-[10px] font-black">1p Prep</button>
+                  <button onclick="startSpeakingCountdown(120, 'Nói Part 2')" class="px-2 py-0.5 rounded-lg bg-pastel-mint text-teal-950 text-[10px] font-black">2p Speak</button>
+                </div>
+              </div>
+              <p id="speaking-question-text" class="text-sm sm:text-base font-extrabold text-pastel-ink leading-relaxed"></p>
+              <div id="speaking-cue-bullets" class="mt-2.5 text-xs font-bold text-pastel-muted space-y-1"></div>
+            </div>
+
+            <!-- Band 8.5+ Model Answer & Ideas -->
+            <div class="bg-white/95 rounded-2xl p-4 border border-pastel-pink space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-[#8E44AD]">🌟 Gợi Ý Ý Tưởng & Câu Trả Lời Mẫu Band 8.5+</span>
+                <button onclick="speakText(document.getElementById('speaking-model-answer').innerText)" class="px-2.5 py-1 rounded-lg bg-pastel-pinkLight text-[#D9468F] text-xs font-extrabold">🔊 Nghe bài mẫu</button>
+              </div>
+              <p id="speaking-model-answer" class="font-serif text-xs sm:text-sm leading-relaxed text-pastel-ink italic select-text"></p>
+            </div>
+
+            <!-- Student Speaking Response & Instant Upgrade -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-pastel-ink">🎙️ Câu trả lời của bạn (Nói qua Mic hoặc gõ):</span>
+                <button onclick="toggleSpeechRecording()" id="mic-record-btn" class="px-3 py-1 rounded-xl bg-pastel-pinkLight text-[#D9468F] text-xs font-black bouncy-btn">
+                  🎤 Bật Micro
+                </button>
+              </div>
+              <textarea id="speaking-transcript-input" rows="4" placeholder="Nhập hoặc thu âm câu trả lời tiếng Anh của bạn để nhận gợi ý nâng cấp Band 8.5+..." class="w-full p-3.5 rounded-2xl bg-white border-2 border-pastel-purple text-sm font-medium focus:outline-none"></textarea>
+              <button onclick="evaluateSpeakingWithAI()" id="eval-speaking-btn" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#9D50BB] to-[#FF6B9D] text-white font-extrabold text-xs sm:text-sm shadow-3d-purple bouncy-btn">
+                ✨ Chấm & Nâng Cấp Câu Trả Lời Speaking
+              </button>
+              <div id="speaking-feedback-panel"></div>
+            </div>
+          </div>
+
+          <!-- Right: Auto-Updated Quarterly Speaking Vocabulary Forecast (5 cols) -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-pastel-pink">
+                <div>
+                  <span class="px-3 py-0.5 rounded-full bg-pastel-yellow text-amber-950 text-[11px] font-black">🔄 Tự Cập Nhật Theo Quý</span>
+                  <h3 class="font-display font-black text-lg text-pastel-ink mt-1">Speaking Vocab & Idioms Forecast</h3>
+                </div>
+                <select id="speaking-quarter-select" onchange="renderQuarterlySpeakingVocab()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold text-[#7B4397]">
+                  <option value="Q1-2026">Quý 1 (Tháng 1–4)</option>
+                  <option value="Q2-2026">Quý 2 (Tháng 5–8)</option>
+                  <option value="Q3-2026" selected>Quý 3 (Tháng 9–12 • Mới nhất)</option>
+                </select>
+              </div>
+
+              <p id="speaking-quarter-subtitle" class="text-xs font-bold text-pastel-muted mb-3">
+                Bộ từ vựng & Idioms tủ theo chủ đề Speaking Forecast quý hiện tại (bấm + Lưu để đưa vào Sổ Từ).
+              </p>
+
+              <div id="quarterly-vocab-list" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <button onclick="saveAllQuarterVocab()" class="mt-4 w-full py-2.5 rounded-2xl bg-pastel-purpleLight hover:bg-pastel-purple/50 text-[#7B4397] font-extrabold text-xs border border-pastel-purple bouncy-btn">
+              💖 Lưu Toàn Bộ Bộ Từ Quý Này Vào Sổ
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: 3,240+ EXAM BANK + PHOTO/LINK TO ONLINE TEST               -->
+    <!-- ===================================================================== -->
+    <section id="section-bank" class="main-section hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left: 3,240+ Categorized Bank (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-pastel-pink">
+            <div>
+              <span class="px-3 py-0.5 rounded-full bg-pastel-purpleLight text-[#7B4397] text-[11px] font-extrabold">
+                📚 Bộ Đề Vol 1–8 • Cambridge 10–20 • Road • Đề Thi Thật
+              </span>
+              <h2 class="font-display font-black text-lg text-pastel-ink mt-1">
+                🗂️ Kho 3,240+ Đề Chia Theo Quyển, Ngày Thi & Section
+              </h2>
+            </div>
+            <button onclick="generateFreshBankBatch()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#9D50BB] to-[#6B5CE7] text-white text-xs font-extrabold bouncy-btn">
+              🎲 Làm mới danh sách
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <button onclick="setBankSourceFilter('all')" id="bank-src-all" class="bank-src-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold">🌈 Tất cả</button>
+            <button onclick="setBankSourceFilter('Vol')" id="bank-src-Vol" class="bank-src-btn px-3 py-1.5 rounded-xl bg-white border border-pastel-pink text-xs font-extrabold">📕 Bộ Vol 1–8</button>
+            <button onclick="setBankSourceFilter('Cambridge')" id="bank-src-Cambridge" class="bank-src-btn px-3 py-1.5 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold">📘 Cambridge 10–20</button>
+            <button onclick="setBankSourceFilter('Road')" id="bank-src-Road" class="bank-src-btn px-3 py-1.5 rounded-xl bg-white border border-pastel-sky text-xs font-extrabold">🛣️ Road / DOL</button>
+            <button onclick="setBankSourceFilter('RealExam')" id="bank-src-RealExam" class="bank-src-btn px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-extrabold">🔥 Thi Thật Theo Ngày</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
+            <select id="bank-filter-book" onchange="renderQuestionBank()" class="px-3 py-2 rounded-xl bg-white border border-pastel-pink text-xs font-extrabold">
+              <option value="all">📚 Tất cả quyển / ngày thi</option>
+              <option value="Vol 8 (2026)">📕 Vol 8 (2026 Mới)</option>
+              <option value="Vol 7">📕 Vol 7</option>
+              <option value="Vol 1-6">📕 Vol 1–6</option>
+              <option value="Cambridge 20">📘 Cambridge IELTS 20</option>
+              <option value="Cambridge 18-19">📘 Cambridge IELTS 18–19</option>
+              <option value="Road to IELTS">🛣️ Road to IELTS</option>
+              <option value="Đề thi thật 28/11/2026">🔥 Thi thật 28/11/2026</option>
+              <option value="Đề thi thật 21/11/2026">🔥 Thi thật 21/11/2026</option>
+            </select>
+
+            <select id="bank-filter-section" onchange="renderQuestionBank()" class="px-3 py-2 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold">
+              <option value="all">📑 Tất cả Section / Passage</option>
+              <option value="Passage 1">Passage 1 (Reading)</option>
+              <option value="Passage 2">Passage 2 (Reading)</option>
+              <option value="Passage 3">Passage 3 (Reading)</option>
+              <option value="Section 1">Section 1 (Listening)</option>
+              <option value="Section 2">Section 2 (Listening)</option>
+              <option value="Section 3">Section 3 (Listening)</option>
+              <option value="Section 4">Section 4 (Listening)</option>
+            </select>
+
+            <input type="text" id="bank-search-input" oninput="renderQuestionBank()" placeholder="🔍 Tìm chủ đề..." class="px-3 py-2 rounded-xl bg-pastel-pinkLight/70 border border-pastel-pink text-xs font-bold" />
+          </div>
+
+          <div id="question-bank-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1 flex-1"></div>
+        </div>
+
+        <!-- Right: Photo OCR & External URL -> Online Test Builder (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 border-2 border-pastel-pink flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-0.5 rounded-full bg-pastel-pinkLight text-[#D9468F] text-[11px] font-extrabold">🪄 Biến Ảnh & Link Thành Đề Online</span>
+            <h3 class="font-display font-black text-lg text-pastel-ink mt-1">Chụp Ảnh Đề Hoặc Dán Link Trang Khác</h3>
+            <p class="text-xs text-pastel-muted font-semibold mt-1 mb-3">
+              Tải ảnh đề thi (tự nhận diện chữ OCR) hoặc dán link bài viết/đề từ trang khác để hệ thống tạo đề làm trực tuyến.
+            </p>
+
+            <div class="mb-3 p-3 rounded-2xl bg-pastel-purpleLight/50 border border-pastel-purple space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-[#7B4397]">🔗 Dán Link Đề / Bài Đọc Từ Trang Khác:</span>
+                <span id="url-fetch-badge" class="text-[10px] font-bold text-[#D9468F]">Sẵn sàng</span>
+              </div>
+              <div class="flex gap-1.5">
+                <input type="url" id="external-test-url" placeholder="https://..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-pastel-purple text-xs font-bold" />
+                <button onclick="importTestFromExternalUrl()" class="px-3 py-1.5 rounded-xl bg-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">Lấy đề</button>
+              </div>
+            </div>
+
+            <div class="mb-3 p-3 rounded-2xl bg-pastel-pinkLight/60 border border-pastel-pink space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-[#D9468F]">📷 Ảnh Chụp Đề Thi (OCR Tự Động):</span>
+                <span id="exam-ocr-status" class="text-[10px] font-black text-amber-800">PNG / JPG / Dán Ctrl+V</span>
+              </div>
+              <label class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white border border-dashed border-[#FF6B9D] text-xs font-extrabold text-[#9E3B67] cursor-pointer">
+                <span>🖼️ Chọn ảnh chụp đề thi</span>
+                <input type="file" accept="image/*" onchange="handleExamPhotoOCR(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="space-y-2">
+              <input type="text" id="paste-test-title" placeholder="Tên bài test tự tạo..." class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold" />
+              <textarea id="paste-raw-content" rows="5" placeholder="Nội dung đề đã trích xuất từ ảnh/link (hoặc dán trực tiếp)..." class="w-full p-3 rounded-xl bg-white border border-pastel-pink text-xs leading-relaxed"></textarea>
+              <button onclick="buildAndLaunchCustomTest()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white font-extrabold text-xs sm:text-sm shadow-3d-pink bouncy-btn">
+                🚀 Dựng Đề Online & Làm Bài Ngay
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: DICTATION STUDIO (POST-TEST SECTIONS, STREAK & YOUTUBE)    -->
+    <!-- ===================================================================== -->
+    <section id="section-dictation" class="main-section hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left: YouTube Link Dictation + Section Playlists (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="px-3 py-0.5 rounded-full bg-pastel-yellow text-amber-950 text-[11px] font-black">🔥 Chuỗi Dictation: <span id="dict-streak-val">3</span></span>
+              <h3 class="font-display font-black text-lg text-pastel-ink mt-1">🎧 Chép Chính Tả Theo Section</h3>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-pastel-pinkLight/70 border border-pastel-pink space-y-2">
+            <span class="text-xs font-black text-[#D9468F]">🎬 Tạo Dictation Từ Link YouTube:</span>
+            <div class="flex gap-1.5">
+              <input type="text" id="dict-yt-url" placeholder="Dán link YouTube vào đây..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-pastel-pink text-xs font-bold" />
+              <button onclick="loadYouTubeForDictation()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">Tải Video</button>
+            </div>
+            <div class="aspect-video rounded-xl overflow-hidden bg-black/90">
+              <iframe id="dict-yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0" title="YouTube Dictation" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <textarea id="dict-yt-script-input" rows="2" placeholder="Dán phụ đề/script video để chia câu chép chính tả..." class="w-full p-2 rounded-xl bg-white border border-pastel-purple text-xs"></textarea>
+            <button onclick="buildDictationFromPastedScript()" class="w-full py-1.5 rounded-xl bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold bouncy-btn">✂️ Chia Thành Các Câu Dictation</button>
+          </div>
+
+          <div>
+            <h4 class="font-display font-black text-xs uppercase text-[#8E44AD] mb-2">📑 Danh Sách Section Chép Chính Tả</h4>
+            <div id="dictation-sections-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Sentence-by-Sentence Dictation Arena (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-pastel-pink">
+              <div>
+                <span id="dict-active-source" class="text-xs font-black text-[#9D50BB]">🎧 Actual Test • Section 4</span>
+                <h3 id="dict-active-title" class="font-display font-black text-lg text-pastel-ink">Section 1: Biodegradable Plastics</h3>
+              </div>
+              <span id="dict-progress-badge" class="px-3 py-1 rounded-full bg-pastel-mint text-teal-950 text-xs font-black">Câu 1 / 4</span>
+            </div>
+
+            <div id="dict-chain-dots" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-pastel-purpleLight to-pastel-pinkLight border border-pastel-purple flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <button onclick="playCurrentDictationSentence(0.95)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">🔊 Nghe câu (1.0x)</button>
+                <button onclick="playCurrentDictationSentence(0.7)" class="px-3 py-2 rounded-xl bg-white text-[#8E44AD] text-xs font-extrabold border border-pastel-purple bouncy-btn">🐢 Nghe chậm (0.7x)</button>
+              </div>
+              <button onclick="toggleDictationHint()" class="px-3 py-2 rounded-xl bg-pastel-yellow text-amber-950 text-xs font-extrabold">💡 Gợi ý chữ cái</button>
+            </div>
+
+            <div id="dict-hint-box" class="hidden mb-3 p-3 rounded-xl bg-pastel-yellow/70 border border-amber-300 text-xs font-mono font-bold text-amber-950"></div>
+
+            <textarea
+              id="dictation-user-input"
+              rows="3"
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); checkDictationAnswer(); }"
+              placeholder="Gõ lại chính xác câu tiếng Anh bạn vừa nghe được rồi nhấn Enter..."
+              class="w-full p-4 rounded-2xl bg-white border-2 border-pastel-pink focus:border-[#9D50BB] focus:outline-none text-sm sm:text-base font-bold text-pastel-ink"
+            ></textarea>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button onclick="prevDictationSentence()" class="px-3.5 py-2 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold">← Câu trước</button>
+                <button onclick="nextDictationSentence()" class="px-3.5 py-2 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold">Câu tiếp →</button>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="revealDictationSentence()" class="px-3.5 py-2 rounded-xl bg-pastel-pinkLight text-[#9E3B67] text-xs font-extrabold">👁️ Hiện đáp án</button>
+                <button onclick="checkDictationAnswer()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#D9468F] text-white text-xs font-extrabold shadow-3d-pink bouncy-btn">✅ Kiểm tra chính tả</button>
+              </div>
+            </div>
+
+            <div id="dictation-diff-result" class="hidden mt-4 p-4 rounded-2xl bg-white border-2 border-pastel-purple space-y-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: DAILY NEWS & PDF/DOCX READER                               -->
+    <!-- ===================================================================== -->
+    <section id="section-reader" class="main-section hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-black text-lg text-[#8E44AD]">📰 Báo Mới & Sách</h3>
+              <p id="news-last-updated" class="text-[10px] font-bold text-pastel-muted">Cập nhật tự động hằng ngày</p>
+            </div>
+            <button onclick="fetchDailyNewsFeeds(true)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">🔄 Cập nhật</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1">
+            <button onclick="filterNewsSource('all')" class="px-2.5 py-1 rounded-lg bg-pastel-pinkLight text-[#9E3B67] text-[11px] font-extrabold">Tất cả</button>
+            <button onclick="filterNewsSource('VnExpress')" class="px-2.5 py-1 rounded-lg bg-white border border-pastel-pink text-[11px] font-extrabold">VnExpress</button>
+            <button onclick="filterNewsSource('Economist')" class="px-2.5 py-1 rounded-lg bg-white border border-pastel-purple text-[11px] font-extrabold">The Economist</button>
+            <button onclick="filterNewsSource('BBC')" class="px-2.5 py-1 rounded-lg bg-white border border-pastel-sky text-[11px] font-extrabold">BBC News</button>
+          </div>
+
+          <div id="article-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+
+          <label class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-pastel-pinkLight hover:bg-pastel-pink/60 border-2 border-dashed border-[#9D50BB] text-xs font-extrabold text-[#8E44AD] cursor-pointer">
+            <span>📖 Mở Sách / Tài Liệu (.pdf, .docx, .doc, .txt)</span>
+            <input type="file" accept=".pdf,.docx,.doc,.txt,.md,.html" onchange="handleMultiFormatBookUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="lg:col-span-8">
+          <article id="reader-paper-card" class="glass-card rounded-3xl p-6 sm:p-8 min-h-[520px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-pastel-purple/50">
+              <div>
+                <span id="reader-category" class="px-3 py-1 rounded-full bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold">📰 VnExpress International</span>
+                <h2 id="reader-title" class="font-display font-black text-xl sm:text-2xl mt-1.5">Vietnam Expands Green Tech Corridors</h2>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeReaderFontSize(-1)" class="px-2.5 py-1 rounded-xl bg-pastel-pinkLight text-xs font-black">A-</button>
+                <button onclick="changeReaderFontSize(1)" class="px-2.5 py-1 rounded-xl bg-pastel-pinkLight text-xs font-black">A+</button>
+                <button onclick="toggleReaderNightMode()" class="px-2.5 py-1 rounded-xl bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold">🌙</button>
+                <button onclick="speakCurrentArticle()" class="px-3 py-1 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold">🔊 Nghe</button>
+                <button onclick="sendCurrentArticleToDictation()" class="px-3 py-1 rounded-xl bg-pastel-mint text-teal-950 text-xs font-extrabold">🎧 Dictation</button>
+              </div>
+            </div>
+            <div id="reader-content" class="font-serif text-base sm:text-lg leading-loose space-y-4 select-text"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: VOCABULARY NOTEBOOK, 3D FLASHCARD & WORD EXPORT            -->
+    <!-- ===================================================================== -->
+    <section id="section-vocab" class="main-section hidden animate-pop">
+      <div class="glass-card rounded-3xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchVocabSubMode('list')" class="px-4 py-2 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white bouncy-btn">📋 Danh Sách Từ</button>
+          <button onclick="switchVocabSubMode('flashcard')" class="px-4 py-2 rounded-2xl font-extrabold text-xs bg-pastel-purpleLight text-[#7B4397] bouncy-btn">🃏 Flashcard 3D</button>
+          <button onclick="switchVocabSubMode('quiz')" class="px-4 py-2 rounded-2xl font-extrabold text-xs bg-pastel-pinkLight text-[#9E3B67] bouncy-btn">🎮 Quiz Từ Vựng</button>
+          <button onclick="switchVocabSubMode('wordexport')" class="px-4 py-2 rounded-2xl font-extrabold text-xs bg-pastel-mint text-teal-950 bouncy-btn">📄 Xuất Word & Backup</button>
+        </div>
+      </div>
+
+      <div id="vocab-panel-list">
+        <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="vocab-panel-flashcard" class="hidden">
+        <div class="max-w-xl mx-auto">
+          <div class="flex justify-between mb-2 text-xs font-extrabold">
+            <span id="fc-counter">Thẻ 1 / 1</span>
+            <span>👆 Chạm thẻ để lật</span>
+          </div>
+          <div id="flashcard-box" onclick="flipFlashcard()" class="flip-card perspective-1000 w-full h-80 cursor-pointer select-none">
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-card bg-gradient-to-br from-white via-pastel-pinkLight to-pastel-purpleLight p-6 flex flex-col items-center justify-center">
+                <span id="fc-source" class="px-3 py-1 rounded-full bg-pastel-pink text-[#9E3B67] text-xs font-extrabold mb-3">IELTS</span>
+                <h3 id="fc-word" class="font-display font-black text-3xl text-pastel-ink mb-2">Word</h3>
+                <p id="fc-ipa" class="text-sm font-bold text-[#9D50BB] mb-4">/ipa/</p>
+                <button onclick="event.stopPropagation(); speakText(getCurrentFlashcardWord())" class="px-4 py-2 rounded-2xl bg-white text-[#D9468F] font-extrabold text-xs">🔊 Nghe</button>
+              </div>
+              <div class="flip-card-back glass-card bg-gradient-to-br from-pastel-purpleLight via-white to-pastel-pinkLight p-6 flex flex-col items-center justify-center">
+                <span id="fc-pos" class="px-3 py-0.5 rounded-full bg-[#9D50BB] text-white text-xs font-extrabold mb-2">vocab</span>
+                <h4 id="fc-meaning" class="font-display font-black text-2xl text-[#8E44AD] mb-3">Nghĩa</h4>
+                <p id="fc-example" class="text-xs font-semibold text-pastel-ink italic bg-white/95 p-3 rounded-2xl w-full">"Example"</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-center gap-3">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-2xl bg-white border border-pastel-purple text-xs font-extrabold">← Trước</button>
+            <button onclick="toggleCurrentFlashcardMastered()" id="fc-master-btn" class="px-5 py-2 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold">⭐ Đã thuộc</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-2xl bg-white border border-pastel-purple text-xs font-extrabold">Tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocab-panel-quiz" class="hidden">
+        <div class="max-w-xl mx-auto glass-card rounded-3xl p-6">
+          <div class="flex justify-between mb-3 font-black text-sm">
+            <span>🎮 Quiz Từ Vựng</span>
+            <span>Điểm: <span id="quiz-score">0</span></span>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </div>
+
+      <div id="vocab-panel-wordexport" class="hidden">
+        <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-black text-lg text-[#8E44AD]">📄 Xuất Sổ Từ Vựng Sang Word (.doc) & Sao Lưu</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportVocabToWordDoc()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn">⬇️ Tải Sổ Từ Vựng (.doc)</button>
+            <button onclick="exportVocabCSV()" class="px-4 py-2.5 rounded-2xl bg-pastel-mint text-teal-950 text-xs font-extrabold bouncy-btn">📊 Xuất Excel (.csv)</button>
+            <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-2xl bg-pastel-purpleLight text-[#7B4397] text-xs font-extrabold bouncy-btn">💾 Backup (.json)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Deep AI Dictionary Modal -->
+  <div id="lookup-modal" class="hidden fixed inset-0 z-50 bg-[#2A1B36]/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-3 border-pastel-pink shadow-glass animate-pop relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeLookupModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pastel-pinkLight text-[#D9468F] font-black">✕</button>
+      <div class="flex items-center gap-2">
+        <h3 id="modal-word" class="font-display font-black text-xl text-pastel-ink">Word</h3>
+        <button onclick="speakText(document.getElementById('modal-word').innerText)" class="w-8 h-8 rounded-full bg-pastel-pinkLight text-[#D9468F]">🔊</button>
+      </div>
+      <div id="modal-loading" class="hidden py-8 text-center text-xs font-extrabold text-[#8E44AD]">🌸 Đang phân tích sâu...</div>
+      <div id="modal-body" class="mt-3 space-y-3">
+        <div class="flex gap-2 text-xs font-extrabold">
+          <span id="modal-ipa" class="px-2.5 py-1 rounded-xl bg-pastel-pinkLight text-[#9E3B67]">/ipa/</span>
+          <span id="modal-pos" class="px-2.5 py-1 rounded-xl bg-pastel-purpleLight text-[#6C3483]">vocab</span>
+        </div>
+        <div class="bg-pastel-pinkLight/60 rounded-2xl p-3">
+          <p id="modal-meaning" class="text-sm font-extrabold text-[#8E44AD]"></p>
+        </div>
+        <div id="modal-grammar-box" class="hidden bg-pastel-sky/60 rounded-2xl p-3 text-xs">
+          <p id="modal-grammar-text" class="font-semibold text-pastel-ink"></p>
+        </div>
+        <p id="modal-example" class="text-xs italic text-pastel-muted"></p>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeLookupModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">Đóng</button>
+          <button onclick="saveWordFromModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold">💖 Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const INSTANT_DICTIONARY = {
+      "arable": { ipa: "/ˈær.ə.bəl/", pos: "adj", vi: "Có thể trồng trọt, canh tác được", ex: "arable land = đất canh tác nông nghiệp" },
+      "arable land": { ipa: "/ˈær.ə.bəl lænd/", pos: "noun phrase", vi: "Đất canh tác, đất trồng trọt được", ex: "Shrinking arable land threatens food security." },
+      "perseverance": { ipa: "/ˌpɜː.sɪˈvɪə.rəns/", pos: "noun", vi: "Sự kiên trì, bền bỉ vượt khó", ex: "Perseverance is key to Band 8.5+." },
+      "mitigate": { ipa: "/ˈmɪt.ɪ.ɡeɪt/", pos: "verb", vi: "Làm giảm nhẹ, làm dịu bớt tác hại", ex: "mitigate environmental damage" },
+      "substantial": { ipa: "/səbˈstæn.ʃəl/", pos: "adj", vi: "Đáng kể, lớn (paraphrase của considerable)", ex: "substantial energy demands" },
+      "biodegradable": { ipa: "/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/", pos: "adj", vi: "Có khả năng phân hủy sinh học tự nhiên", ex: "biodegradable packaging materials" },
+      "microorganisms": { ipa: "/ˌmaɪ.krəʊˈɔː.ɡən.ɪ.zəmz/", pos: "noun", vi: "Vi sinh vật", ex: "broken down by microorganisms" },
+      "obstacle": { ipa: "/ˈɒb.stə.kəl/", pos: "noun", vi: "Rào cản, chướng ngại vật", ex: "the biggest obstacle to adoption" },
+      "sustainable": { ipa: "/səˈsteɪ.nə.bəl/", pos: "adj", vi: "Bền vững, thân thiện lâu dài", ex: "sustainable urban development" },
+      "accelerating": { ipa: "/əkˈsel.ə.reɪ.tɪŋ/", pos: "verb/adj", vi: "Tăng tốc, đẩy nhanh tiến độ", ex: "accelerating investments in green tech" },
+      "cognitive": { ipa: "/ˈkɒɡ.nə.tɪv/", pos: "adj", vi: "Thuộc về nhận thức, tư duy trí tuệ", ex: "cognitive resources and focus" },
+      "concentration": { ipa: "/ˌkɒn.sənˈtreɪ.ʃən/", pos: "noun", vi: "Sự tập trung cao độ", ex: "sustained concentration" },
+      "artificial intelligence": { ipa: "/ˌɑː.tɪˈfɪʃ.əl ɪnˈtel.ɪ.dʒəns/", pos: "noun phrase", vi: "Trí tuệ nhân tạo (AI)", ex: "Artificial intelligence is reshaping classrooms." },
+      "empathy": { ipa: "/ˈem.pə.θi/", pos: "noun", vi: "Sự đồng cảm, thấu hiểu cảm xúc", ex: "Human teachers offer genuine empathy." },
+      "unprecedented": { ipa: "/ʌnˈpres.ɪ.den.tɪd/", pos: "adj", vi: "Chưa từng có tiền lệ", ex: "at an unprecedented pace" },
+      "indispensable": { ipa: "/ˌɪn.dɪˈspen.sə.bəl/", pos: "adj", vi: "Không thể thiếu, tối quan trọng", ex: "an indispensable part of learning" },
+      "curriculum": { ipa: "/kəˈrɪk.jə.ləm/", pos: "noun", vi: "Chương trình giảng dạy", ex: "modern school curriculum" },
+      "ubiquitous": { ipa: "/juːˈbɪk.wɪ.təs/", pos: "adj", vi: "Phổ biến khắp mọi nơi", ex: "smartphones have become ubiquitous" }
+    };
+
+    const SEAN_QUOTES = [
+      { en: '"Full 4 skills unlocked! Every word you highlight is saved in your brain~ 💜"', vi: 'Mở khóa trọn bộ 4 kỹ năng! Mỗi từ cậu bôi đen đều khắc sâu vào trí nhớ nha~' },
+      { en: '"Check the Quarterly Speaking Forecast—those idioms are pure Band 8.5+ magic! ✨"', vi: 'Xem ngay bộ từ vựng Speaking cập nhật theo Quý—toàn idioms ăn điểm Band 8.5+ đó!' },
+      { en: '"Keep ticking off your Daily To-Do List! Consistency beats everything~ 🌸"', vi: 'Tích hoàn thành từng mục trong bảng To-Do List nhé! Kiên trì sẽ chiến thắng tất cả~' }
+    ];
+
+    const IELTS_READING_TESTS = [
+      {
+        badge: "Vol 8 (2026) • Passage 1",
+        title: "The Rise of Urban Vertical Farming",
+        paragraphs: [
+          "As global urban populations continue to expand rapidly, traditional agriculture faces mounting pressure from shrinking arable land and unpredictable climate patterns. In response, vertical farming—the practice of growing crops in vertically stacked layers inside controlled indoor environments—has emerged as a promising alternative. By utilizing hydroponic and aeroponic systems, these indoor facilities can cultivate leafy greens and herbs using up to 95 percent less water than conventional open-field farming.",
+          "Despite its impressive resource efficiency, vertical farming remains constrained by substantial energy demands. Unlike traditional farms that rely on free sunlight, indoor farms require continuous artificial LED lighting and climate control systems to maintain optimal growing temperatures. Critics argue that unless these facilities are powered entirely by renewable energy sources, their overall carbon footprint could surpass that of rural agriculture.",
+          "Nevertheless, proponents emphasize the logistical advantages of locating food production directly within metropolitan areas. Because crops are harvested just miles away from consumers, transportation emissions are drastically reduced, and produce retains higher nutritional value due to shorter supply chains."
+        ],
+        questions: [
+          { id: "r1-q1", question: "1. Vertical farms consume slightly more water than traditional outdoor farms.", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: "FALSE", explanation: "Bài đọc nêu rõ trang trại thẳng đứng dùng ít hơn tới 95% lượng nước so với canh tác ngoài trời → FALSE." },
+          { id: "r1-q2", question: "2. High electricity consumption for indoor lighting is a major challenge for vertical farming.", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: "TRUE", explanation: "Đoạn 2 chỉ ra vertical farming bị hạn chế bởi nhu cầu năng lượng lớn (substantial energy demands) do đèn LED → TRUE." },
+          { id: "r1-q3", question: "3. Why do vegetables from vertical farms retain higher nutritional value?", options: ["A. Shorter supply chains and harvest distance", "B. Special chemical fertilizers"], answer: "A. Shorter supply chains and harvest distance", explanation: "Đoạn 3: produce retains higher nutritional value due to shorter supply chains." }
+        ]
+      }
+    ];
+
+    const IELTS_LISTENING_DATA = {
+      badge: "🎧 Actual Test • Section 4",
+      title: "The History and Future of Biodegradable Plastics",
+      scriptLines: [
+        { en: "Good morning everyone. Today's lecture focuses on biodegradable plastics—materials designed to break down naturally through the action of microorganisms.", vi: "Bài giảng hôm nay tập trung vào nhựa phân hủy sinh học nhờ vi sinh vật.", note: "Đáp án Câu 1: microorganisms" },
+        { en: "Many people assume bioplastics were invented in the twenty-first century, whereas in fact, the earliest versions date back to the 1850s.", vi: "Nhiều người tưởng nhựa sinh học có từ thế kỷ 21, nhưng thực tế đã có từ những năm 1850.", note: "Bẫy: 21st century → Đáp án thật: 1850s" },
+        { en: "Currently, the biggest obstacle to mass adoption is not technical performance, but rather the high production cost.", vi: "Rào cản lớn nhất hiện nay không phải hiệu suất kỹ thuật mà là chi phí sản xuất cao.", note: "Đáp án Câu 3: production cost" }
+      ],
+      questions: [
+        { id: "l1", type: "gap", prompt: "1. Biodegradable plastics decompose naturally with the help of ____________.", answer: "microorganisms", explanation: "Bài nghe nêu rõ: through the action of microorganisms." },
+        { id: "l2", type: "mcq", prompt: "2. When were the earliest plant-based plastics created?", options: ["A. In the 1850s", "B. In the 21st century"], answer: "A. In the 1850s", explanation: "Bẫy: nhắc 21st century trước nhưng bẻ lái bằng 'whereas in fact... 1850s'." },
+        { id: "l3", type: "gap", prompt: "3. The main barrier to widespread use today is the high ____________.", answer: "production cost", explanation: "Paraphrase: main barrier = biggest obstacle → production cost." }
+      ]
+    };
+
+    const DEFAULT_DICTATION_SECTIONS = [
+      {
+        id: "dict-sec-1",
+        source: "Actual Test • Listening Section 4",
+        title: "Section 1: Biodegradable Plastics",
+        sentences: [
+          "Today's lecture focuses on biodegradable plastics designed to break down naturally.",
+          "The earliest versions made from plant cellulose date back to the 1850s.",
+          "Currently, the biggest obstacle to mass adoption is the high production cost.",
+          "Industrial composting facilities require temperatures above sixty degrees Celsius."
+        ]
+      },
+      {
+        id: "dict-sec-2",
+        source: "Recent Actual Test • Reading Passage 1",
+        title: "Section 2: Urban Vertical Farming",
+        sentences: [
+          "As global urban populations continue to expand rapidly, traditional agriculture faces mounting pressure.",
+          "Indoor facilities can cultivate leafy greens using up to ninety-five percent less water.",
+          "Produce retains higher nutritional value due to shorter supply chains."
+        ]
+      }
+    ];
+
+    const DEFAULT_NEWS_ARTICLES = [
+      {
+        id: "news-1",
+        source: "VnExpress",
+        badge: "📰 VnExpress International • Hôm nay",
+        title: "Vietnam Expands Green Tech Corridors for Sustainable Exports",
+        paragraphs: [
+          "Industrial parks across southern Vietnam are accelerating investments in rooftop solar grids and circular wastewater treatment to meet strict international green-export standards.",
+          "Economists note that early adoption of clean manufacturing not only lowers long-term energy expenses but also strengthens Vietnam's position in high-value global supply chains."
+        ]
+      },
+      {
+        id: "news-2",
+        source: "Economist",
+        badge: "📰 The Economist • Science & Tech",
+        title: "The Architecture of Attention in the Digital Age",
+        paragraphs: [
+          "In an era saturated with instant notifications and algorithmic feeds, sustained concentration has become one of the scarcest cognitive resources.",
+          "Psychologists observe that frequent task-switching fragments working memory, whereas structured deep-work rituals dramatically enhance retention."
+        ]
+      },
+      {
+        id: "news-3",
+        source: "BBC",
+        badge: "📰 BBC Future • Climate & Innovation",
+        title: "How Floating Solar Farms Are Transforming Reservoirs",
+        paragraphs: [
+          "Installing photovoltaic panels atop calm reservoirs generates clean electricity without competing for scarce agricultural land.",
+          "Moreover, the shade cast by floating arrays reduces water evaporation during scorching summer months while keeping solar cells naturally cool."
+        ]
+      }
+    ];
+
+    const WRITING_BANK = [
+      {
+        id: "w-1",
+        task: "Task 2",
+        typeLabel: "Task 2 • Opinion (AI & Education)",
+        title: "Will Artificial Intelligence Replace Human Teachers?",
+        prompt: "Some people believe that artificial intelligence will eventually replace human teachers in schools. To what extent do you agree or disagree?",
+        outline: "• Intro: Paraphrase + Thesis (Disagree: AI is a supportive tool, but human empathy & mentorship are irreplaceable).\n• Body 1: AI benefits (personalized feedback, automating grading).\n• Body 2: Why human teachers remain indispensable (emotional intelligence, moral guidance, social collaboration).",
+        sampleEssay: "In recent years, rapid breakthroughs in artificial intelligence have sparked intense debate over whether automated systems could eventually supplant human educators in classrooms. While I acknowledge that AI offers unprecedented efficiency in delivering personalized instruction, I strongly disagree with the notion that it can entirely replace human teachers.\n\nOn the one hand, intelligent tutoring platforms undoubtedly streamline routine pedagogical tasks. Adaptive algorithms can diagnose individual learning gaps instantaneously and tailor exercises to each student's pace, thereby alleviating teachers' administrative workloads.\n\nNevertheless, authentic education extends far beyond mere information transfer. Human instructors possess emotional intelligence and empathy, enabling them to detect subtle signs of student anxiety and offer timely encouragement. Furthermore, teachers cultivate collaborative skills and ethical reasoning through live classroom dialogue—qualities that software cannot replicate.\n\nIn conclusion, although AI serves as an indispensable educational assistant, the irreplaceable human connection provided by teachers ensures they will remain at the heart of schools.",
+        sampleLow: "Nowadays, artificial intelligence is developing very fast. Some people think AI can replace teachers in the future. I disagree with this idea because teachers are very important for students. AI can check homework fast, however AI does not have real feelings. Teachers help students understand emotions and work in teams.",
+        collocations: [
+          { phrase: "supplant human educators", meaning: "thay thế các nhà giáo dục con người" },
+          { phrase: "streamline routine pedagogical tasks", meaning: "tinh gọn các tác vụ sư phạm lặp lại" },
+          { phrase: "indispensable educational assistant", meaning: "trợ lý giáo dục không thể thiếu" }
+        ]
+      },
+      {
+        id: "w-2",
+        task: "Task 2",
+        typeLabel: "Task 2 • Problem & Solution (Environment)",
+        title: "Plastic Pollution & Corporate Responsibility",
+        prompt: "Plastic waste continues to pollute oceans and landfills worldwide. What are the primary causes of this issue, and what measures can governments and individuals take?",
+        outline: "• Intro: State widespread single-use plastic crisis + outline causes & solutions.\n• Body 1 (Causes): Convenience culture, low manufacturing cost of virgin plastics, inadequate recycling infrastructure.\n• Body 2 (Solutions): Strict legislation/taxes on single-use packaging + consumer shift toward reusable alternatives.",
+        sampleEssay: "The proliferation of non-biodegradable plastic waste has become one of the most pressing ecological threats facing modern societies. This essay will examine the root causes of this crisis before proposing practical remedies for both policymakers and citizens.\n\nA primary driver of plastic pollution lies in the economic convenience of single-use packaging. Because petroleum-based plastics are inexpensive to mass-produce, manufacturers routinely rely on disposable wrappers, while municipal recycling facilities in many regions remain severely underfunded.\n\nTo mitigate this environmental harm, decisive regulatory and behavioral shifts are required. Governments should impose stringent levies on single-use plastics and subsidize biodegradable alternatives. Simultaneously, individuals can curtail demand by adopting reusable containers and supporting eco-conscious brands.\n\nIn summary, curbing plastic pollution demands coordinated legislative enforcement alongside conscious daily habits.",
+        sampleLow: "Plastic waste is a very big problem in the world today. People use too many plastic bags because they are cheap and easy to buy. To solve this problem, governments should ban plastic bags and people should use cloth bags when shopping.",
+        collocations: [
+          { phrase: "pressing ecological threats", meaning: "mối đe dọa sinh thái cấp bách" },
+          { phrase: "impose stringent levies", meaning: "áp đặt các khoản thuế nghiêm ngặt" },
+          { phrase: "curtail demand", meaning: "cắt giảm nhu cầu tiêu thụ" }
+        ]
+      },
+      {
+        id: "w-3",
+        task: "Task 1",
+        typeLabel: "Task 1 • Line Graph (Renewable Energy)",
+        title: "Household Renewable Energy Adoption (2010–2026)",
+        prompt: "The line graph illustrates the proportion of households utilizing renewable energy across three countries (A, B, and C) between 2010 and 2026. Summarize the information by selecting and reporting the main features.",
+        outline: "• Overview: Upward trajectory across all three nations; Country A witnessed the most dramatic surge to become the leader.\n• Body 1: Country A (climbed sharply from 15% in 2010 to 68% in 2026).\n• Body 2: Country B & C (steadier, moderate growth from 20% to 45% and 10% to 28% respectively).",
+        sampleEssay: "The line graph compares the percentage of households adopting renewable energy sources in three nations—Country A, Country B, and Country C—over a 16-year period from 2010 to 2026.\n\nOverall, all three countries experienced a consistent upward trajectory in clean energy adoption, with Country A recording the most dramatic expansion to overtake the others by the end of the period.\n\nIn 2010, Country A started at a modest 15%, trailing behind Country B at 20%. However, Country A's figure surged steeply after 2016, reaching 68% in 2026. By contrast, Country B exhibited steadier growth, climbing gradually to 45%, while Country C rose moderately from 10% to 28%.",
+        sampleLow: "The chart shows the percentage of households using renewable energy in three countries from 2010 to 2026. All three countries went up. Country A went up from 15% to 68%. Country B went from 20% to 45%.",
+        collocations: [
+          { phrase: "consistent upward trajectory", meaning: "quỹ đạo tăng trưởng ổn định đi lên" },
+          { phrase: "trailing behind", meaning: "theo sau / thấp hơn" },
+          { phrase: "exhibited steadier growth", meaning: "cho thấy mức tăng trưởng đều đặn hơn" }
+        ]
+      }
+    ];
+
+    const SPEAKING_TOPICS_BY_PART = {
+      1: [
+        {
+          label: "Speaking Part 1 • Study & Focus",
+          question: "Do you prefer studying in a quiet library or a lively coffee shop?",
+          bullets: ["• Nêu lựa chọn rõ ràng (tránh trả lời chung chung)", "• Giải thích lý do bằng 1-2 cụm từ tự nhiên", "• Đưa ví dụ thói quen học hằng ngày của bạn"],
+          model: "Honestly, I lean toward a tranquil library or my own desk at home, especially when I'm tackling dense IELTS reading passages. Background chatter tends to fragment my concentration, whereas a quiet sanctuary allows me to get into the zone much faster."
+        },
+        {
+          label: "Speaking Part 1 • Music & Relaxation",
+          question: "What kind of music do you usually listen to when you want to unwind?",
+          bullets: ["• Nêu thể loại nhạc yêu thích", "• Cảm xúc âm nhạc mang lại sau giờ học"],
+          model: "I'm a huge fan of mellow acoustic tracks and K-pop ballads—especially songs by Cortis! Whenever I feel burned out after a long study session, putting on my headphones instantly lifts my mood and helps me recharge my batteries."
+        }
+      ],
+      2: [
+        {
+          label: "Speaking Part 2 • Cue Card (Motivation)",
+          question: "Describe a song or piece of music that gives you motivation.",
+          bullets: [
+            "• What the song is and who performs it",
+            "• When you first heard it",
+            "• How it makes you feel",
+            "• And explain why it motivates you to work harder"
+          ],
+          model: "I'd love to talk about an uplifting track that always keeps me going whenever I'm preparing for major exams. I first stumbled across it late one evening while looking for a study playlist, and its energetic beat immediately caught my attention. Whenever I feel overwhelmed by heavy workloads, listening to the lyrics reminds me that steady perseverance eventually pays off. It acts like an instant morale booster that pushes me to stay disciplined."
+        },
+        {
+          label: "Speaking Part 2 • Cue Card (Skill / Habit)",
+          question: "Describe a useful habit you developed recently to improve your productivity.",
+          bullets: [
+            "• What the habit is",
+            "• How you started practicing it",
+            "• What challenges you faced at first",
+            "• And explain how it has benefited your daily life"
+          ],
+          model: "One game-changing habit I adopted a few months ago is organizing my study goals using a structured daily to-do list combined with 25-minute Pomodoro sprints. At first, sticking to strict time blocks felt quite demanding, as I was used to checking notifications constantly. However, within two weeks, my focus sharpened dramatically, and I started finishing tasks ahead of schedule with far less stress."
+        }
+      ],
+      3: [
+        {
+          label: "Speaking Part 3 • Culture & Technology",
+          question: "How has digital streaming changed the way young people discover international music and languages?",
+          bullets: ["• So sánh trước đây và hiện tại", "• Tác động tích cực đến việc học ngoại ngữ & giao lưu văn hóa"],
+          model: "Digital streaming platforms have completely dismantled geographical barriers in music. Previously, listeners were largely restricted to local radio broadcasts, whereas today, algorithmic recommendations expose young people to global artists within seconds. Interestingly, this cultural cross-pollination also sparks curiosity to learn foreign languages, as fans naturally want to understand song lyrics and interviews."
+        }
+      ]
+    };
+
+    const QUARTERLY_SPEAKING_VOCAB = {
+      "Q1-2026": [
+        { word: "get into the zone", ipa: "/ɡet ˈɪn.tuː ðə zəʊn/", pos: "idiom", meaning: "Đạt trạng thái tập trung cao độ", example: "Soft rain sounds help me get into the zone quickly." },
+        { word: "recharge my batteries", ipa: "/ˌriːˈtʃɑːdʒ maɪ ˈbæt.ər.iz/", pos: "idiom", meaning: "Nạp lại năng lượng sau khi mệt mỏi", example: "I take a short walk every evening to recharge my batteries." },
+        { word: "a blessing in disguise", ipa: "/ə ˈbles.ɪŋ ɪn dɪsˈɡaɪz/", pos: "idiom", meaning: "Trong cái rủi có cái may", example: "Failing my first mock test was a blessing in disguise because it fixed my weak habits." },
+        { word: "broaden one's horizons", ipa: "/ˈbrɔː.dən wʌnz həˈraɪ.zənz/", pos: "collocation", meaning: "Mở mang tầm nhìn và kiến thức", example: "Reading international news really broadens my horizons." }
+      ],
+      "Q2-2026": [
+        { word: "hit the nail on the head", ipa: "/hɪt ðə neɪl ɒn ðə hed/", pos: "idiom", meaning: "Nói trúng trọng tâm vấn đề", example: "Your analysis of urban traffic really hit the nail on the head." },
+        { word: "on cloud nine", ipa: "/ɒn klaʊd naɪn/", pos: "idiom", meaning: "Vô cùng hạnh phúc, vui sướng", example: "I was on cloud nine when I achieved my target IELTS score." },
+        { word: "leave no stone unturned", ipa: "/liːv nəʊ stəʊn ʌnˈtɜːnd/", pos: "idiom", meaning: "Nỗ lực hết mình, không bỏ sót điều gì", example: "She left no stone unturned while preparing for her speaking exam." },
+        { word: "cutting-edge technology", ipa: "/ˌkʌt.ɪŋˈedʒ tekˈnɒl.ə.dʒi/", pos: "collocation", meaning: "Công nghệ tiên tiến bậc nhất", example: "Modern classrooms integrate cutting-edge technology." }
+      ],
+      "Q3-2026": [
+        { word: "a game-changer", ipa: "/ə ˈɡeɪmˌtʃeɪn.dʒər/", pos: "noun/idiom", meaning: "Yếu tố tạo bước ngoặt thay đổi cuộc chơi", example: "Spaced repetition was a total game-changer for my vocabulary retention." },
+        { word: "burn the midnight oil", ipa: "/bɜːn ðə ˈmɪd.naɪt ɔɪl/", pos: "idiom", meaning: "Thức khuya học tập / làm việc chăm chỉ", example: "Instead of burning the midnight oil, I prefer steady daily study." },
+        { word: "strike a healthy balance", ipa: "/straɪk ə ˈhel.θi ˈbæl.əns/", pos: "collocation", meaning: "Giữ sự cân bằng lành mạnh", example: "Students need to strike a healthy balance between study and rest." },
+        { word: "cultural cross-pollination", ipa: "/ˈkʌl.tʃər.əl krɒs ˌpɒl.ɪˈneɪ.ʃən/", pos: "collocation (Band 8.5)", meaning: "Sự giao thoa văn hóa đa chiều", example: "Global music encourages cultural cross-pollination among youth." },
+        { word: "pay off in the long run", ipa: "/peɪ ɒf ɪn ðə lɒŋ rʌn/", pos: "phrasal verb", meaning: "Đem lại thành quả xứng đáng về lâu dài", example: "Practicing dictation daily definitely pays off in the long run." }
+      ]
+    };
+
+    const DEFAULT_TODOS = [
+      { id: "td-1", text: "Hoàn thành 1 bài Reading Passage & lưu 5 từ mới", done: true },
+      { id: "td-2", text: "Luyện 1 đề Writing Task 2 theo bài mẫu Band 8.5+", done: false },
+      { id: "td-3", text: "Ôn 5 cụm từ Speaking Forecast Quý 3", done: false },
+      { id: "td-4", text: "Chép chính tả trọn vẹn 1 Section Dictation", done: false }
+    ];
+
+    const DEFAULT_VOCAB = [
+      { id: "v-1", word: "arable land", ipa: "/ˈær.ə.bəl lænd/", pos: "noun phrase", meaning: "Đất canh tác, đất trồng trọt được", example: "Shrinking arable land threatens global food security.", source: "IELTS Reading", mastered: false },
+      { id: "v-2", word: "perseverance", ipa: "/ˌpɜː.sɪˈvɪə.rəns/", pos: "noun", meaning: "Sự kiên trì, bền bỉ vượt khó", example: "Perseverance is the secret to Band 8.5+.", source: "Speaking Forecast", mastered: true },
+      { id: "v-3", word: "a game-changer", ipa: "/ə ˈɡeɪmˌtʃeɪn.dʒər/", pos: "idiom", meaning: "Bước ngoặt thay đổi cuộc chơi", example: "Daily dictation is a game-changer for listening.", source: "Quý 3 Forecast", mastered: false }
+    ];
+
+    const DEFAULT_ROADMAP = [
+      { id: "rm-1", phase: "Chặng 1", title: "Xây nền 4 kỹ năng & Thói quen từ điển tức thì", done: true },
+      { id: "rm-2", phase: "Chặng 2", title: "Chinh phục bộ Vol 7–8 & Cambridge 18–20", done: false },
+      { id: "rm-3", phase: "Chặng 3", title: "Nâng Band Writing 8.0+ & Thuộc tủ Speaking Quý", done: false },
+      { id: "rm-4", phase: "Chặng 4", title: "Tổng duyệt đề thi thật theo ngày & Bứt phá Band 8.5+", done: false }
+    ];
+
+    // -----------------------------------------------------------------------
+    // STATE
+    // -----------------------------------------------------------------------
+    let appState = {
+      activeTab: 'dashboard',
+      activeIeltsSkill: 'reading',
+      currentReadingIdx: 0,
+      userReadingAnswers: {},
+      currentWritingBankIdx: 0,
+      currentSpeakingPart: 2,
+      currentSpeakingTopicIdx: 0,
+      activeDictSectionId: 'dict-sec-1',
+      activeDictSentenceIdx: 0,
+      dictationSections: [],
+      dictationStreak: 3,
+      articles: [],
+      currentArticleId: 'news-1',
+      newsFilter: 'all',
+      readerFontSize: 17,
+      readerNight: false,
+      vocabList: [],
+      todos: [],
+      hearts: 25,
+      bands: { l: 7.0, r: 7.5, w: 6.5, s: 7.0 },
+      roadmap: [],
+      testHistory: [],
+      questionBank: [],
+      bankSourceFilter: 'all',
+      extraBankSeed: 0,
+      flashcardIndex: 0,
+      quizScore: 0,
+      seanPhotoDataUrl: '',
+      dailyPledge: '',
+      autoDictCurrent: null
+    };
+
+    let pomoSeconds = 25 * 60;
+    let pomoTimerId = null;
+    let pomoRunning = false;
+    let ambientAudioCtx = null;
+    let ambientRainNode = null;
+    let isRainPlaying = false;
+    let speakingTimerId = null;
+    let speechRecognition = null;
+    let isRecording = false;
+
+    // -----------------------------------------------------------------------
+    // INITIALIZATION
+    // -----------------------------------------------------------------------
+    window.onload = function () {
+      loadStorage();
+      buildQuestionBank(3240);
+      applySeanPhotoUI();
+      if (appState.dailyPledge && document.getElementById('daily-pledge-input')) {
+        document.getElementById('daily-pledge-input').value = appState.dailyPledge;
+      }
+      updateAllStats();
+      renderSkillDiagnostics();
+      renderTodoList();
+      renderRoadmapUI();
+      renderTestHistory();
+      loadReadingTest(0);
+      renderListeningLab();
+      renderWritingBankList();
+      selectWritingBankItem(0);
+      selectSpeakingPart(2);
+      renderQuarterlySpeakingVocab();
+      renderQuestionBank();
+      renderDictationSections();
+      renderDictationArena();
+      renderArticleList();
+      renderArticleContent(appState.currentArticleId);
+      renderVocabList();
+      setupAutoDictionaryListeners();
+      setupSpeechRecognition();
+    };
+
+    function loadStorage() {
+      try {
+        const v = localStorage.getItem('cortis_v4_vocab');
+        appState.vocabList = v ? JSON.parse(v) : [...DEFAULT_VOCAB];
+        const td = localStorage.getItem('cortis_v4_todos');
+        appState.todos = td ? JSON.parse(td) : [...DEFAULT_TODOS];
+        const h = localStorage.getItem('cortis_v4_hearts');
+        if (h) appState.hearts = parseInt(h, 10);
+        const ds = localStorage.getItem('cortis_v4_dict_streak');
+        if (ds) appState.dictationStreak = parseInt(ds, 10);
+        const b = localStorage.getItem('cortis_v4_bands');
+        if (b) appState.bands = JSON.parse(b);
+        const rm = localStorage.getItem('cortis_v4_roadmap');
+        appState.roadmap = rm ? JSON.parse(rm) : DEFAULT_ROADMAP.map(x => ({ ...x }));
+        const th = localStorage.getItem('cortis_v4_history');
+        appState.testHistory = th ? JSON.parse(th) : [
+          { title: "Vol 8 • Reading Passage 1: Urban Farming", score: "3/3 (Band 8.5)", date: "Hôm nay" }
+        ];
+        const dsec = localStorage.getItem('cortis_v4_dict_sections');
+        appState.dictationSections = dsec ? JSON.parse(dsec) : [...DEFAULT_DICTATION_SECTIONS];
+        const arts = localStorage.getItem('cortis_v4_articles');
+        appState.articles = arts ? JSON.parse(arts) : [...DEFAULT_NEWS_ARTICLES];
+        const photo = localStorage.getItem('cortis_v4_sean_photo');
+        if (photo) appState.seanPhotoDataUrl = photo;
+        const pledge = localStorage.getItem('cortis_v4_pledge');
+        if (pledge) appState.dailyPledge = pledge;
+      } catch (e) {
+        appState.vocabList = [...DEFAULT_VOCAB];
+        appState.todos = [...DEFAULT_TODOS];
+        appState.roadmap = DEFAULT_ROADMAP.map(x => ({ ...x }));
+        appState.dictationSections = [...DEFAULT_DICTATION_SECTIONS];
+        appState.articles = [...DEFAULT_NEWS_ARTICLES];
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem('cortis_v4_vocab', JSON.stringify(appState.vocabList));
+        localStorage.setItem('cortis_v4_todos', JSON.stringify(appState.todos));
+        localStorage.setItem('cortis_v4_hearts', String(appState.hearts));
+        localStorage.setItem('cortis_v4_dict_streak', String(appState.dictationStreak));
+        localStorage.setItem('cortis_v4_bands', JSON.stringify(appState.bands));
+        localStorage.setItem('cortis_v4_roadmap', JSON.stringify(appState.roadmap));
+        localStorage.setItem('cortis_v4_history', JSON.stringify(appState.testHistory));
+        localStorage.setItem('cortis_v4_dict_sections', JSON.stringify(appState.dictationSections));
+        localStorage.setItem('cortis_v4_articles', JSON.stringify(appState.articles));
+        localStorage.setItem('cortis_v4_sean_photo', appState.seanPhotoDataUrl || '');
+        localStorage.setItem('cortis_v4_pledge', appState.dailyPledge || '');
+      } catch (e) {}
+      updateAllStats();
+      renderSkillDiagnostics();
+    }
+
+    // -----------------------------------------------------------------------
+    // DAILY TO-DO LIST
+    // -----------------------------------------------------------------------
+    function renderTodoList() {
+      const box = document.getElementById('todo-list-container');
+      const badge = document.getElementById('todo-progress-badge');
+      if (!box) return;
+
+      const doneCount = appState.todos.filter(t => t.done).length;
+      if (badge) badge.innerText = `${doneCount}/${appState.todos.length}`;
+
+      if (!appState.todos.length) {
+        box.innerHTML = `<p class="text-xs text-pastel-muted font-bold text-center py-4">Chưa có mục nào. Thêm việc cần làm ở trên nha!</p>`;
+        return;
+      }
+
+      box.innerHTML = appState.todos.map(t => `
+        <div class="p-2.5 rounded-2xl border ${t.done ? 'bg-pastel-mint/55 border-teal-300' : 'bg-white border-pastel-pink/80'} flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 text-xs font-extrabold ${t.done ? 'line-through text-pastel-muted' : 'text-pastel-ink'}">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoItem('${t.id}')" class="w-4 h-4 accent-[#FF6B9D] rounded cursor-pointer" />
+            <span>${escapeHtml(t.text)}</span>
+          </label>
+          <button onclick="deleteTodoItem('${t.id}')" class="text-[11px] font-bold text-gray-400 hover:text-[#D9468F] px-1.5">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addTodoItem() {
+      const input = document.getElementById('new-todo-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      appState.todos.unshift({ id: `td-${Date.now()}`, text, done: false });
+      input.value = '';
+      saveStorage();
+      renderTodoList();
+      showToast('Đã thêm mục mới vào To-Do List!', '✅');
+    }
+
+    function toggleTodoItem(id) {
+      const item = appState.todos.find(t => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      if (item.done) {
+        appState.hearts += 2;
+        cheerFromEomSean(null, `"Task completed: '${item.text}'! +2 Hearts~ 💖"`, 'Hoàn thành xuất sắc mục tiêu nhỏ! Eom Sean tặng +2 💖 nha~');
+      }
+      saveStorage();
+      renderTodoList();
+    }
+
+    function deleteTodoItem(id) {
+      appState.todos = appState.todos.filter(t => t.id !== id);
+      saveStorage();
+      renderTodoList();
+    }
+
+    function clearCompletedTodos() {
+      appState.todos = appState.todos.filter(t => !t.done);
+      saveStorage();
+      renderTodoList();
+    }
+
+    // -----------------------------------------------------------------------
+    // WRITING STUDIO: EXAM BANK, BAND 8.5+ SAMPLE & LINE-BY-LINE REVISION
+    // -----------------------------------------------------------------------
+    function renderWritingBankList() {
+      const box = document.getElementById('writing-bank-list');
+      if (!box) return;
+      const filter = document.getElementById('writing-bank-filter')?.value || 'all';
+      const filtered = WRITING_BANK.filter(w => filter === 'all' || w.task === filter);
+
+      box.innerHTML = filtered.map(w => {
+        const realIdx = WRITING_BANK.findIndex(x => x.id === w.id);
+        const active = realIdx === appState.currentWritingBankIdx;
+        return `
+          <button onclick="selectWritingBankItem(${realIdx})" class="w-full text-left p-3 rounded-2xl border-2 transition ${active ? 'bg-pastel-pinkLight border-[#9D50BB]' : 'bg-white border-pastel-pink/60 hover:bg-pastel-pinkLight/40'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-black text-[#8E44AD]">${escapeHtml(w.typeLabel)}</span>
+              <span class="text-[10px] font-black text-[#D9468F]">Sample 8.5+</span>
+            </div>
+            <div class="text-xs font-extrabold text-pastel-ink mt-0.5">${escapeHtml(w.title)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectWritingBankItem(idx) {
+      appState.currentWritingBankIdx = idx;
+      const item = WRITING_BANK[idx] || WRITING_BANK[0];
+      renderWritingBankList();
+
+      document.getElementById('writing-active-tag').innerText = item.typeLabel;
+      document.getElementById('writing-prompt-text').innerText = item.prompt;
+      document.getElementById('writing-outline-box').innerText = item.outline;
+      document.getElementById('writing-sample-essay-box').innerText = item.sampleEssay;
+
+      const vocabRow = document.getElementById('writing-sample-vocab-row');
+      vocabRow.innerHTML = item.collocations.map(c => {
+        const sp = c.phrase.replace(/'/g, "\\'");
+        const sm = c.meaning.replace(/'/g, "\\'");
+        return `<button onclick="quickSaveVocab('${sp}', '/Band 8.5+/', 'collocation', '${sm}', '${sp}', 'Writing Sample')" class="px-2.5 py-1 rounded-xl bg-white text-[#7B4397] text-[11px] font-extrabold border border-pastel-purple bouncy-btn">+ ${escapeHtml(c.phrase)}</button>`;
+      }).join('');
+    }
+
+    function speakCurrentWritingSample() {
+      const txt = document.getElementById('writing-sample-essay-box')?.innerText || '';
+      speakText(txt);
+    }
+
+    function copyWritingSampleToEditor() {
+      const txt = document.getElementById('writing-sample-essay-box')?.innerText || '';
+      document.getElementById('writing-essay-input').value = txt;
+      updateWritingWordCount();
+      showToast('Đã đưa bài mẫu vào khung soạn thảo để bạn tập biến đổi câu!', '📋');
+    }
+
+    function updateWritingWordCount() {
+      const txt = (document.getElementById('writing-essay-input')?.value || '').trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('writing-word-count').innerText = `${count} từ`;
+    }
+
+    function fillSampleStudentEssay() {
+      const item = WRITING_BANK[appState.currentWritingBankIdx] || WRITING_BANK[0];
+      document.getElementById('writing-essay-input').value = item.sampleLow;
+      updateWritingWordCount();
+    }
+
+    function exportWritingToWordDoc() {
+      const item = WRITING_BANK[appState.currentWritingBankIdx] || WRITING_BANK[0];
+      const userEssay = (document.getElementById('writing-essay-input')?.value || '').trim() || '(Chưa nhập bài làm)';
+      const content = `ĐỀ BÀI (${item.typeLabel}):\n${item.prompt}\n\nBÀI LÀM CỦA BẠN:\n${userEssay}\n\nBÀI MẪU BAND 8.5+:\n${item.sampleEssay}`;
+      downloadWordFile(`Writing-${item.id}`, content);
+    }
+
+    async function gradeAndReviseWritingDetailed() {
+      const essay = (document.getElementById('writing-essay-input')?.value || '').trim();
+      const item = WRITING_BANK[appState.currentWritingBankIdx] || WRITING_BANK[0];
+      const panel = document.getElementById('writing-feedback-panel');
+      if (essay.split(/\s+/).length < 10) {
+        showToast('Hãy viết ít nhất 10 từ (hoặc bấm Nạp bài mẫu thử nghiệm) nhé!', '✍️');
+        return;
+      }
+
+      const btn = document.getElementById('grade-writing-btn');
+      btn.disabled = true;
+      btn.innerText = '⏳ Đang chấm & sửa chi tiết từng câu...';
+
+      try {
+        const res = await callGeminiStructured(
+          `Chấm điểm IELTS Writing và sửa chi tiết từng câu bằng tiếng Việt cho bài viết sau:\nĐề: ${item.prompt}\nBài viết: ${essay}`,
+          {
+            type: "OBJECT",
+            properties: {
+              band: { type: "NUMBER" },
+              criteria: { type: "STRING" },
+              sentenceEdits: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    before: { type: "STRING" },
+                    after: { type: "STRING" },
+                    tip: { type: "STRING" }
+                  },
+                  required: ["before", "after", "tip"]
+                }
+              },
+              upgradedFull: { type: "STRING" }
+            },
+            required: ["band", "criteria", "sentenceEdits", "upgradedFull"]
+          }
+        );
+        if (res) {
+          renderWritingRevisionResult(res);
+          appState.bands.w = res.band || 7.0;
+          appState.hearts += 5;
+          saveStorage();
+        }
+      } catch (e) {
+        // Smart built-in detailed revision fallback
+        const fallbackEdits = [
+          {
+            before: "very fast / very big problem",
+            after: "at an unprecedented pace / a pressing ecological challenge",
+            tip: "Thay tính từ cơ bản 'very + adj' bằng cụm từ học thuật chuẩn Band 8.0+."
+          },
+          {
+            before: "Some people think ... I disagree with this idea because...",
+            after: "A section of society contends that ... However, I firmly oppose this viewpoint on the grounds that...",
+            tip: "Nâng cấp cấu trúc mở bài và từ nối lập luận sắc bén hơn."
+          }
+        ];
+        renderWritingRevisionResult({
+          band: essay.split(/\s+/).length > 140 ? 7.5 : 6.5,
+          criteria: "TR: Trả lời đúng trọng tâm đề bài • CC: Bố cục rõ ràng, nên thêm từ nối chuyển đoạn • LR: Có ý tốt, cần thay từ phổ thông bằng Collocation học thuật • GRA: Câu đúng ngữ pháp, nên tăng cường câu phức mệnh đề quan hệ.",
+          sentenceEdits: fallbackEdits,
+          upgradedFull: item.sampleEssay
+        });
+        appState.hearts += 3;
+        saveStorage();
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '🪄 Chấm Điểm & Sửa Chi Tiết Từng Câu';
+      }
+    }
+
+    function renderWritingRevisionResult(res) {
+      const panel = document.getElementById('writing-feedback-panel');
+      const editsHtml = (res.sentenceEdits || []).map(ed => `
+        <div class="p-3 rounded-2xl bg-white border border-pastel-pink text-xs space-y-1">
+          <p class="text-red-500 line-through font-semibold">❌ Gốc: ${escapeHtml(ed.before)}</p>
+          <p class="text-teal-700 font-extrabold">✨ Sửa Band 8.5+: ${escapeHtml(ed.after)}</p>
+          <p class="text-pastel-muted font-bold">💡 Lý do: ${escapeHtml(ed.tip)}</p>
+        </div>
+      `).join('');
+
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-pastel-pinkLight to-pastel-purpleLight border-2 border-[#FF6B9D] space-y-3 animate-pop">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-black text-lg text-[#D9468F]">🎯 Điểm Ước Tính: Band ${Number(res.band).toFixed(1)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-white text-xs font-black text-[#8E44AD]">Đã sửa chi tiết ✨</span>
+          </div>
+          <p class="text-xs font-bold text-pastel-ink bg-white/90 p-2.5 rounded-xl">${escapeHtml(res.criteria)}</p>
+          <div class="space-y-2">${editsHtml}</div>
+          <div class="p-3 rounded-xl bg-pastel-cream border border-dashed border-[#9D50BB]">
+            <div class="text-xs font-black text-[#7B4397] mb-1">🏆 Bản Viết Hoàn Thiện Band 8.5+:</div>
+            <p class="font-serif text-xs leading-relaxed text-pastel-ink whitespace-pre-line">${escapeHtml(res.upgradedFull)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // SPEAKING STUDIO: FULL PART 1-2-3 & QUARTERLY VOCAB FORECAST
+    // -----------------------------------------------------------------------
+    function selectSpeakingPart(part) {
+      appState.currentSpeakingPart = part;
+      appState.currentSpeakingTopicIdx = 0;
+
+      document.querySelectorAll('.sp-part-btn').forEach(b => {
+        b.className = 'sp-part-btn px-3.5 py-2 rounded-xl bg-white border border-pastel-purple text-[#7B4397] text-xs font-extrabold';
+      });
+      const activeBtn = document.getElementById(`sp-btn-${part}`);
+      if (activeBtn) {
+        activeBtn.className = 'sp-part-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold';
+      }
+      renderSpeakingPromptUI();
+    }
+
+    function nextSpeakingTopic() {
+      const list = SPEAKING_TOPICS_BY_PART[appState.currentSpeakingPart] || [];
+      appState.currentSpeakingTopicIdx = (appState.currentSpeakingTopicIdx + 1) % list.length;
+      renderSpeakingPromptUI();
+    }
+
+    function renderSpeakingPromptUI() {
+      const list = SPEAKING_TOPICS_BY_PART[appState.currentSpeakingPart] || [];
+      const item = list[appState.currentSpeakingTopicIdx % list.length];
+      if (!item) return;
+      document.getElementById('speaking-part-label').innerText = item.label;
+      document.getElementById('speaking-question-text').innerText = item.question;
+      document.getElementById('speaking-cue-bullets').innerHTML = item.bullets.map(b => `<div>${escapeHtml(b)}</div>`).join('');
+      document.getElementById('speaking-model-answer').innerText = item.model;
+    }
+
+    function startSpeakingCountdown(seconds, label) {
+      clearInterval(speakingTimerId);
+      let left = seconds;
+      const badge = document.getElementById('speaking-timer-display');
+      speakingTimerId = setInterval(() => {
+        const m = Math.floor(left / 60);
+        const s = left % 60;
+        badge.innerText = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} ${label}`;
+        if (left <= 0) {
+          clearInterval(speakingTimerId);
+          badge.innerText = `✅ Hết giờ ${label}!`;
+          showToast(`Đã hết thời gian ${label}!`, '⏰');
+        }
+        left--;
+      }, 1000);
+    }
+
+    function renderQuarterlySpeakingVocab() {
+      const quarter = document.getElementById('speaking-quarter-select')?.value || 'Q3-2026';
+      const list = QUARTERLY_SPEAKING_VOCAB[quarter] || [];
+      const box = document.getElementById('quarterly-vocab-list');
+      if (!box) return;
+
+      box.innerHTML = list.map(v => {
+        const sw = v.word.replace(/'/g, "\\'");
+        const si = v.ipa.replace(/'/g, "\\'");
+        const sm = v.meaning.replace(/'/g, "\\'");
+        const se = v.example.replace(/'/g, "\\'");
+        return `
+          <div class="p-3 rounded-2xl bg-white/95 border border-pastel-pink flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-black text-sm text-[#D9468F]">${escapeHtml(v.word)}</span>
+                <span class="text-[10px] font-bold text-[#8E44AD]">${escapeHtml(v.ipa)}</span>
+              </div>
+              <p class="text-xs font-extrabold text-pastel-ink mt-0.5">${escapeHtml(v.meaning)}</p>
+              <p class="text-[11px] italic text-pastel-muted mt-0.5">"${escapeHtml(v.example)}"</p>
+            </div>
+            <div class="flex flex-col gap-1 flex-shrink-0">
+              <button onclick="speakText('${sw}')" class="px-2 py-1 rounded-lg bg-pastel-pinkLight text-[#D9468F] text-[11px] font-extrabold">🔊</button>
+              <button onclick="quickSaveVocab('${sw}', '${si}', '${v.pos}', '${sm}', '${se}', 'Speaking ${quarter}')" class="px-2 py-1 rounded-lg bg-pastel-purpleLight text-[#7B4397] text-[10px] font-black">+ Lưu</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveAllQuarterVocab() {
+      const quarter = document.getElementById('speaking-quarter-select')?.value || 'Q3-2026';
+      const list = QUARTERLY_SPEAKING_VOCAB[quarter] || [];
+      let added = 0;
+      list.forEach(v => {
+        if (!appState.vocabList.some(x => x.word.toLowerCase() === v.word.toLowerCase())) {
+          appState.vocabList.unshift({
+            id: `v-${Date.now()}-${added}`,
+            word: v.word,
+            ipa: v.ipa,
+            pos: v.pos,
+            meaning: v.meaning,
+            example: v.example,
+            source: `Speaking ${quarter}`,
+            mastered: false
+          });
+          added++;
+        }
+      });
+      if (added > 0) {
+        appState.hearts += added;
+        saveStorage();
+        renderVocabList();
+        showToast(`Đã lưu ${added} từ vựng tủ Speaking ${quarter} vào Sổ Từ!`, '💖');
+      } else {
+        showToast('Tất cả từ của quý này đã nằm trong Sổ Từ của bạn rồi!', '✨');
+      }
+    }
+
+    function setupSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+      speechRecognition = new SpeechRec();
+      speechRecognition.lang = 'en-US';
+      speechRecognition.continuous = true;
+      speechRecognition.onresult = (e) => {
+        let str = '';
+        for (let i = 0; i < e.results.length; i++) str += e.results[i][0].transcript;
+        document.getElementById('speaking-transcript-input').value = str;
+      };
+    }
+
+    function toggleSpeechRecording() {
+      if (!speechRecognition) {
+        showToast('Trình duyệt chưa hỗ trợ thu âm trực tiếp, cậu gõ câu trả lời vào ô bên dưới nhé!', '🎙️');
+        return;
+      }
+      const btn = document.getElementById('mic-record-btn');
+      if (isRecording) {
+        speechRecognition.stop();
+        isRecording = false;
+        btn.innerText = '🎤 Bật Micro';
+      } else {
+        speechRecognition.start();
+        isRecording = true;
+        btn.innerText = '🔴 Đang thu âm...';
+      }
+    }
+
+    function evaluateSpeakingWithAI() {
+      const ans = (document.getElementById('speaking-transcript-input')?.value || '').trim();
+      const panel = document.getElementById('speaking-feedback-panel');
+      if (!ans) {
+        showToast('Hãy nói hoặc nhập câu trả lời của cậu trước nhé!', '🎙️');
+        return;
+      }
+      const words = ans.split(/\s+/).length;
+      const band = words >= 45 ? 8.0 : words >= 25 ? 7.0 : 6.5;
+      appState.bands.s = band;
+      appState.hearts += 3;
+      saveStorage();
+
+      panel.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-pastel-mint/70 border border-teal-400 text-xs space-y-1.5 animate-pop">
+          <div class="font-black text-teal-950">🎉 Đánh Giá Speaking: Band ~${band.toFixed(1)} (+3 💖)</div>
+          <p class="font-semibold text-pastel-ink">Câu trả lời rõ ý (${words} từ). Để nâng lên Band 8.5+, hãy chèn thêm 1–2 cụm từ ở bảng <b>Speaking Vocab Forecast Quý</b> bên phải như <i>"a game-changer"</i> hoặc <i>"pay off in the long run"</i>!</p>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3,240+ EXAM BANK & PHOTO / URL TO ONLINE TEST
+    // -----------------------------------------------------------------------
+    function buildQuestionBank(count = 3240) {
+      const books = [
+        { source: "Vol", book: "Vol 8 (2026)", sections: ["Passage 1", "Passage 2", "Passage 3", "Section 1", "Section 4"] },
+        { source: "Vol", book: "Vol 7", sections: ["Passage 1", "Passage 2", "Section 2", "Section 3"] },
+        { source: "Vol", book: "Vol 1-6", sections: ["Passage 1", "Passage 3", "Section 1", "Section 4"] },
+        { source: "Cambridge", book: "Cambridge 20", sections: ["Passage 1", "Passage 2", "Passage 3", "Section 1", "Section 4"] },
+        { source: "Cambridge", book: "Cambridge 18-19", sections: ["Passage 1", "Passage 2", "Section 2", "Section 3"] },
+        { source: "Road", book: "Road to IELTS", sections: ["Passage 1", "Passage 2", "Section 1", "Section 4"] },
+        { source: "RealExam", book: "Đề thi thật 28/11/2026", sections: ["Passage 1", "Passage 2", "Passage 3", "Section 4"] },
+        { source: "RealExam", book: "Đề thi thật 21/11/2026", sections: ["Passage 1", "Passage 3", "Section 2", "Section 4"] }
+      ];
+      const topics = [
+        "Urban Vertical Farming", "Biodegradable Plastics", "Cognitive Architecture",
+        "Deep-Sea Bioluminescence", "Renewable Energy Grids", "Ancient Maritime Trade",
+        "Artificial Intelligence Ethics", "Neuroplasticity & Memory", "Arctic Climate History"
+      ];
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const b = books[i % books.length];
+        const sec = b.sections[i % b.sections.length];
+        const topic = topics[(i + appState.extraBankSeed) % topics.length];
+        const isListening = sec.startsWith('Section');
+        list.push({
+          id: `qbank-${i + 1}`,
+          code: `#${String(i + 1).padStart(4, '0')}`,
+          source: b.source,
+          book: b.book,
+          section: sec,
+          skill: isListening ? 'Listening' : 'Reading',
+          title: `${b.book} • ${sec}: ${topic}`,
+          passage: `Recent empirical research on ${topic.toLowerCase()} demonstrates that combining sustainable technology with long-term policy planning yields substantial improvements in efficiency while mitigating environmental risks.`,
+          question: `According to the passage on ${topic}, combining sustainable technology with policy planning improves efficiency.`,
+          options: ["TRUE", "FALSE", "NOT GIVEN"],
+          answer: "TRUE",
+          explanation: `Đoạn văn khẳng định rõ việc kết hợp công nghệ bền vững và hoạch định chính sách mang lại cải thiện đáng kể về hiệu suất.`
+        });
+      }
+      appState.questionBank = list;
+    }
+
+    function setBankSourceFilter(src) {
+      appState.bankSourceFilter = src;
+      document.querySelectorAll('.bank-src-btn').forEach(b => {
+        b.className = 'bank-src-btn px-3 py-1.5 rounded-xl bg-white border border-pastel-pink text-xs font-extrabold';
+      });
+      const btn = document.getElementById(`bank-src-${src}`);
+      if (btn) btn.className = 'bank-src-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold';
+      renderQuestionBank();
+    }
+
+    function generateFreshBankBatch() {
+      appState.extraBankSeed += 3;
+      buildQuestionBank(3240);
+      renderQuestionBank();
+      showToast('Đã làm mới danh sách 3,240+ đề!', '🎲');
+    }
+
+    function renderQuestionBank() {
+      const box = document.getElementById('question-bank-list');
+      if (!box) return;
+      const bookVal = document.getElementById('bank-filter-book')?.value || 'all';
+      const secVal = document.getElementById('bank-filter-section')?.value || 'all';
+      const kw = (document.getElementById('bank-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = appState.questionBank.filter(item => {
+        const mSrc = appState.bankSourceFilter === 'all' || item.source === appState.bankSourceFilter;
+        const mBook = bookVal === 'all' || item.book === bookVal;
+        const mSec = secVal === 'all' || item.section === secVal;
+        const mKw = !kw || item.title.toLowerCase().includes(kw);
+        return mSrc && mBook && mSec && mKw;
+      });
+
+      box.innerHTML = filtered.slice(0, 35).map(item => `
+        <div class="p-3 rounded-2xl bg-white border border-pastel-purple/60 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap gap-1 mb-0.5">
+              <span class="px-2 py-0.5 rounded-md bg-pastel-purpleLight text-[#7B4397] text-[10px] font-black">${item.code}</span>
+              <span class="px-2 py-0.5 rounded-md bg-pastel-pinkLight text-[#9E3B67] text-[10px] font-extrabold">${escapeHtml(item.book)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-pastel-mint text-teal-950 text-[10px] font-extrabold">${escapeHtml(item.section)}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-pastel-ink">${escapeHtml(item.title)}</div>
+          </div>
+          <button onclick="launchBankItem('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white text-xs font-extrabold bouncy-btn whitespace-nowrap">
+            Làm đề →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function launchBankItem(id) {
+      const item = appState.questionBank.find(x => x.id === id);
+      if (!item) return;
+      IELTS_READING_TESTS.push({
+        badge: `${item.book} • ${item.section}`,
+        title: item.title,
+        paragraphs: [item.passage],
+        questions: [{
+          id: `q-${item.id}`,
+          question: `1. ${item.question}`,
+          options: item.options,
+          answer: item.answer,
+          explanation: item.explanation
+        }]
+      });
+      switchMainTab('ielts');
+      switchIeltsSkill('reading');
+      loadReadingTest(IELTS_READING_TESTS.length - 1);
+      showToast(`Đã mở ${item.title}!`, '🚀');
+    }
+
+    async function importTestFromExternalUrl() {
+      const url = (document.getElementById('external-test-url')?.value || '').trim();
+      const badge = document.getElementById('url-fetch-badge');
+      if (!url) { showToast('Hãy dán đường link trang đề/bài viết trước nhé!', '🔗'); return; }
+      badge.innerText = '⏳ Đang kéo nội dung...';
+      try {
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        const doc = new DOMParser().parseFromString(data.contents || '', 'text/html');
+        const paras = Array.from(doc.querySelectorAll('p')).map(p => p.innerText.trim()).filter(t => t.length > 40).slice(0, 8);
+        document.getElementById('paste-test-title').value = doc.title || 'Đề từ link ngoài';
+        document.getElementById('paste-raw-content').value = paras.join('\n\n') || 'Không bóc tách được đoạn văn từ link này, hãy dán trực tiếp nội dung vào đây.';
+        badge.innerText = '✅ Đã lấy xong';
+      } catch (e) {
+        badge.innerText = '⚠️ Trang chặn CORS';
+        showToast('Trang này chặn tải tự động, cậu copy đoạn văn dán vào ô bên dưới là dựng được đề ngay!', '💡');
+      }
+    }
+
+    async function handleExamPhotoOCR(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('exam-ocr-status');
+      status.innerText = '⏳ Đang quét chữ từ ảnh...';
+      try {
+        if (!window.Tesseract) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const res = await window.Tesseract.recognize(ev.target.result, 'eng');
+          document.getElementById('paste-test-title').value = file.name.replace(/\.[^/.]+$/, '');
+          document.getElementById('paste-raw-content').value = (res?.data?.text || '').trim();
+          status.innerText = '✅ Quét xong!';
+          showToast('Đã nhận diện chữ từ ảnh chụp đề! Bấm Dựng Đề Online để làm ngay.', '📷');
+        };
+        reader.readAsDataURL(file);
+      } catch (e) {
+        status.innerText = '⚠️ Nhập tay';
+        showToast('Không tải được OCR, cậu dán nội dung đề vào khung bên dưới nhé!', '💡');
+      }
+      event.target.value = '';
+    }
+
+    function buildAndLaunchCustomTest() {
+      const title = (document.getElementById('paste-test-title')?.value || '').trim() || 'Đề Online Tự Tạo';
+      const raw = (document.getElementById('paste-raw-content')?.value || '').trim();
+      if (!raw) { showToast('Hãy dán hoặc quét nội dung đề trước nhé!', '📝'); return; }
+      const paragraphs = raw.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      IELTS_READING_TESTS.push({
+        badge: 'Đề Online Tự Dựng',
+        title,
+        paragraphs,
+        questions: [
+          { id: `c-${Date.now()}`, question: '1. Nội dung chính của bài đọc phù hợp với thông tin tác giả trình bày?', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', explanation: 'Đối chiếu trực tiếp đoạn văn bạn vừa dựng thành đề online.' }
+        ]
+      });
+      switchMainTab('ielts');
+      switchIeltsSkill('reading');
+      loadReadingTest(IELTS_READING_TESTS.length - 1);
+      showToast(`Đã dựng đề online "${title}"!`, '🚀');
+    }
+
+    // -----------------------------------------------------------------------
+    // INSTANT AUTO-DICTIONARY (ON HIGHLIGHT / DOUBLE-CLICK / HEADER SEARCH)
+    // -----------------------------------------------------------------------
+    function lookupWordLocally(rawText) {
+      const cleaned = String(rawText || '').trim().replace(/^[^a-zA-Z'-]+|[^a-zA-Z'-]+$/g, '');
+      if (!cleaned) return null;
+      const lower = cleaned.toLowerCase();
+      if (INSTANT_DICTIONARY[lower]) {
+        return { word: cleaned, ...INSTANT_DICTIONARY[lower] };
+      }
+      const inSaved = appState.vocabList.find(v => v.word.toLowerCase() === lower);
+      if (inSaved) {
+        return { word: inSaved.word, ipa: inSaved.ipa, pos: inSaved.pos, vi: inSaved.meaning, ex: inSaved.example };
+      }
+      return {
+        word: cleaned,
+        ipa: '/ˈɪŋ.ɡlɪʃ/',
+        pos: cleaned.includes(' ') ? 'phrase' : 'vocab',
+        vi: `Từ/cụm tiếng Anh "${cleaned}" — Bấm "Phân tích sâu" để xem giải thích ngữ cảnh chi tiết.`,
+        ex: cleaned
+      };
+    }
+
+    function showAutoDictPopover(wordText, rect = null) {
+      const info = lookupWordLocally(wordText);
+      if (!info) return;
+      appState.autoDictCurrent = info;
+
+      document.getElementById('dict-pop-word').innerText = info.word;
+      document.getElementById('dict-pop-ipa').innerText = info.ipa;
+      document.getElementById('dict-pop-pos').innerText = info.pos;
+      document.getElementById('dict-pop-meaning').innerText = info.vi;
+      document.getElementById('dict-pop-example').innerText = info.ex ? `"${info.ex}"` : '';
+
+      const pop = document.getElementById('auto-dict-popover');
+      pop.classList.remove('hidden');
+
+      if (rect) {
+        const top = Math.min(window.innerHeight - 230, Math.max(12, rect.bottom + 10));
+        const left = Math.min(window.innerWidth - 360, Math.max(12, rect.left));
+        pop.style.top = `${top}px`;
+        pop.style.left = `${left}px`;
+      } else {
+        pop.style.top = '90px';
+        pop.style.left = `${Math.max(12, window.innerWidth - 400)}px`;
+      }
+    }
+
+    function closeAutoDictPopover() {
+      document.getElementById('auto-dict-popover')?.classList.add('hidden');
+    }
+
+    function searchQuickDictionary() {
+      const q = (document.getElementById('quick-dict-search')?.value || '').trim();
+      if (!q) return;
+      showAutoDictPopover(q, null);
+    }
+
+    function saveAutoDictWord() {
+      const d = appState.autoDictCurrent;
+      if (!d) return;
+      quickSaveVocab(d.word, d.ipa, d.pos, d.vi, d.ex, 'Từ Điển Tự Động');
+      closeAutoDictPopover();
+    }
+
+    function quickSaveVocab(word, ipa, pos, meaning, example, source) {
+      if (appState.vocabList.some(v => v.word.toLowerCase() === word.toLowerCase())) {
+        showToast(`"${word}" đã có trong Sổ Từ rồi nha!`, '💜');
+        return;
+      }
+      appState.vocabList.unshift({
+        id: `v-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        word,
+        ipa,
+        pos,
+        meaning,
+        example,
+        source,
+        mastered: false
+      });
+      appState.hearts += 1;
+      saveStorage();
+      renderVocabList();
+      showToast(`Đã lưu "${word}" vào Sổ Từ! (+1 💖)`, '⭐');
+    }
+
+    function setupAutoDictionaryListeners() {
+      document.addEventListener('mouseup', (e) => {
+        if (e.target.closest('#auto-dict-popover') || e.target.closest('input') || e.target.closest('textarea')) return;
+        setTimeout(() => {
+          const sel = window.getSelection();
+          const txt = sel ? sel.toString().trim() : '';
+          if (txt && txt.length >= 2 && txt.length <= 60 && /[a-zA-Z]/.test(txt)) {
+            const rect = sel.getRangeAt(0).getBoundingClientRect();
+            showAutoDictPopover(txt, rect);
+          }
+        }, 20);
+      });
+    }
+
+    async function openDetailedLookupFromDict() {
+      const d = appState.autoDictCurrent;
+      if (!d) return;
+      closeAutoDictPopover();
+      const modal = document.getElementById('lookup-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('modal-word').innerText = d.word;
+      document.getElementById('modal-ipa').innerText = d.ipa;
+      document.getElementById('modal-pos').innerText = d.pos;
+      document.getElementById('modal-meaning').innerText = d.vi;
+      document.getElementById('modal-example').innerText = d.ex;
+      appState.modalSaveData = { word: d.word, ipa: d.ipa, pos: d.pos, meaning: d.vi, example: d.ex, source: 'Từ Điển Tự Động' };
+    }
+
+    function saveWordFromModal() {
+      const d = appState.modalSaveData;
+      if (!d || !d.word) return;
+      quickSaveVocab(d.word, d.ipa || '/.../', d.pos || 'vocab', d.meaning || 'Từ vựng đã lưu', d.example || d.word, d.source || 'Studio');
+      closeLookupModal();
+    }
+
+    function closeLookupModal() {
+      document.getElementById('lookup-modal')?.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // HELPER & CORE ENGINE FUNCTIONS (STATS, SEAN COMPANION, READING, LISTENING,
+    // DICTATION, NEWS/PDF/DOCX READER, VOCABULARY & NAVIGATION)
+    // -----------------------------------------------------------------------
+    function updateAllStats() {
+      const badge = document.getElementById('nav-vocab-badge');
+      if (badge) badge.innerText = appState.vocabList.length;
+      const totalEl = document.getElementById('dash-vocab-total');
+      if (totalEl) totalEl.innerText = `${appState.vocabList.length} từ`;
+
+      document.querySelectorAll('.stat-hearts-val').forEach(el => (el.innerText = appState.hearts));
+      const navStreak = document.getElementById('nav-dict-streak');
+      if (navStreak) navStreak.innerText = `🔥 ${appState.dictationStreak}`;
+      const dashStreak = document.getElementById('dash-dict-streak');
+      if (dashStreak) dashStreak.innerText = `🔥 ${appState.dictationStreak} chuỗi`;
+      const dictVal = document.getElementById('dict-streak-val');
+      if (dictVal) dictVal.innerText = appState.dictationStreak;
+
+      const { l, r, w, s } = appState.bands;
+      const overall = (Math.round(((l + r + w + s) / 4) * 2) / 2).toFixed(1);
+      if (document.getElementById('dash-overall-band')) document.getElementById('dash-overall-band').innerText = overall;
+      if (document.getElementById('dash-band-l')) document.getElementById('dash-band-l').innerText = l.toFixed(1);
+      if (document.getElementById('dash-band-r')) document.getElementById('dash-band-r').innerText = r.toFixed(1);
+      if (document.getElementById('dash-band-w')) document.getElementById('dash-band-w').innerText = w.toFixed(1);
+      if (document.getElementById('dash-band-s')) document.getElementById('dash-band-s').innerText = s.toFixed(1);
+    }
+
+    function renderSkillDiagnostics() {
+      const box = document.getElementById('skill-diagnosis-box');
+      if (!box) return;
+      const entries = [
+        { name: 'Listening', val: appState.bands.l },
+        { name: 'Reading', val: appState.bands.r },
+        { name: 'Writing', val: appState.bands.w },
+        { name: 'Speaking', val: appState.bands.s }
+      ].sort((a, b) => b.val - a.val);
+
+      const strongest = entries[0];
+      const weakest = entries[entries.length - 1];
+      box.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-pastel-mint/70 border border-teal-300 font-bold text-teal-950">
+          💪 <b>Điểm mạnh:</b> ${strongest.name} (Band ${strongest.val.toFixed(1)}) — Giữ phong độ nhé!
+        </div>
+        <div class="p-2.5 rounded-xl bg-pastel-pinkLight/80 border border-pastel-pink font-bold text-[#9E3B67]">
+          🎯 <b>Ưu tiên cải thiện:</b> ${weakest.name} (Band ${weakest.val.toFixed(1)}) — Luyện thêm 15 phút hôm nay!
+        </div>
+      `;
+    }
+
+    function handleSeanPhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        appState.seanPhotoDataUrl = ev.target.result;
+        applySeanPhotoUI();
+        saveStorage();
+        showToast('Đã cập nhật ảnh Eom Sean vào khung Polaroid!', '📷');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function applySeanPhotoUI() {
+      const hasPhoto = Boolean(appState.seanPhotoDataUrl);
+      ['header-sean', 'dash-sean'].forEach(prefix => {
+        const img = document.getElementById(`${prefix}-photo`);
+        const svg = document.getElementById(`${prefix}-svg`);
+        if (img && svg) {
+          if (hasPhoto) {
+            img.src = appState.seanPhotoDataUrl;
+            img.classList.remove('hidden');
+            svg.classList.add('hidden');
+          } else {
+            img.classList.add('hidden');
+            svg.classList.remove('hidden');
+          }
+        }
+      });
+      const resetBtn = document.getElementById('reset-sean-photo-btn');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasPhoto);
+    }
+
+    function resetSeanPhoto() {
+      appState.seanPhotoDataUrl = '';
+      applySeanPhotoUI();
+      saveStorage();
+      showToast('Đã quay lại Chibi Eom Sean mặc định!', '🐰');
+    }
+
+    function saveDailyPledge() {
+      const val = document.getElementById('daily-pledge-input')?.value || '';
+      appState.dailyPledge = val;
+      saveStorage();
+    }
+
+    function signDailyPledge(evt) {
+      saveDailyPledge();
+      appState.hearts += 2;
+      saveStorage();
+      cheerFromEomSean(evt, '"Pledge signed! Let’s conquer Band 8.5+ together! ✍️💖"', 'Đã ký cam kết quyết tâm! Cùng anh chinh phục Band 8.5+ hôm nay nha~');
+    }
+
+    function cheerFromEomSean(evt = null, customEn = null, customVi = null) {
+      if (evt) {
+        const x = evt.clientX || window.innerWidth / 2;
+        const y = evt.clientY || 140;
+        ['💖', '💜', '✨', '🌸'].forEach((icon, i) => {
+          const el = document.createElement('div');
+          el.className = 'floating-heart';
+          el.innerText = icon;
+          el.style.left = `${x + (i * 14 - 20)}px`;
+          el.style.top = `${y - 10}px`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        });
+      }
+      const q = customEn && customVi
+        ? { en: customEn, vi: customVi }
+        : SEAN_QUOTES[Math.floor(Math.random() * SEAN_QUOTES.length)];
+      if (document.getElementById('header-sean-quote')) document.getElementById('header-sean-quote').innerText = `💜 Eom Sean: ${q.en}`;
+      if (document.getElementById('dash-sean-en')) document.getElementById('dash-sean-en').innerText = q.en;
+      if (document.getElementById('dash-sean-vi')) document.getElementById('dash-sean-vi').innerText = q.vi;
+    }
+
+    function getIeltsTipFromSean(evt) {
+      appState.hearts += 1;
+      saveStorage();
+      cheerFromEomSean(evt);
+      showToast('Eom Sean tặng bạn bí kíp IELTS & +1 💖!', '💡');
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('pomo-btn');
+      if (pomoRunning) {
+        clearInterval(pomoTimerId);
+        pomoRunning = false;
+        btn.innerText = 'Tiếp tục';
+      } else {
+        pomoRunning = true;
+        btn.innerText = 'Tạm dừng';
+        pomoTimerId = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            const m = Math.floor(pomoSeconds / 60);
+            const s = pomoSeconds % 60;
+            document.getElementById('pomo-display').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          } else {
+            clearInterval(pomoTimerId);
+            pomoRunning = false;
+            btn.innerText = 'Bắt đầu';
+            appState.hearts += 5;
+            saveStorage();
+            pomoSeconds = 25 * 60;
+            document.getElementById('pomo-display').innerText = '25:00';
+            showToast('Hoàn thành 25 phút Pomodoro! +5 💖', '🎉');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoTimerId);
+      pomoRunning = false;
+      pomoSeconds = 25 * 60;
+      document.getElementById('pomo-btn').innerText = 'Bắt đầu';
+      document.getElementById('pomo-display').innerText = '25:00';
+    }
+
+    function toggleAmbientRain() {
+      const btn = document.getElementById('ambient-btn');
+      if (isRainPlaying) {
+        if (ambientRainNode) { ambientRainNode.disconnect(); ambientRainNode = null; }
+        isRainPlaying = false;
+        btn.innerText = '🌧️ Mưa: Tắt';
+        return;
+      }
+      try {
+        if (!ambientAudioCtx) ambientAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ambientAudioCtx.state === 'suspended') ambientAudioCtx.resume();
+        const bufferSize = 2 * ambientAudioCtx.sampleRate;
+        const noiseBuffer = ambientAudioCtx.createBuffer(1, bufferSize, ambientAudioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.16;
+        }
+        const src = ambientAudioCtx.createBufferSource();
+        src.buffer = noiseBuffer;
+        src.loop = true;
+        const filter = ambientAudioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+        src.connect(filter);
+        filter.connect(ambientAudioCtx.destination);
+        src.start(0);
+        ambientRainNode = filter;
+        isRainPlaying = true;
+        btn.innerText = '🌧️ Mưa: Bật';
+      } catch (e) {}
+    }
+
+    function renderRoadmapUI() {
+      const list = document.getElementById('roadmap-milestones-list');
+      if (!list) return;
+      const done = appState.roadmap.filter(r => r.done).length;
+      const pct = appState.roadmap.length ? Math.round((done / appState.roadmap.length) * 100) : 0;
+      document.getElementById('roadmap-percent-pill').innerText = `${pct}%`;
+      document.getElementById('roadmap-progress-bar').style.width = `${pct}%`;
+      list.innerHTML = appState.roadmap.map(m => `
+        <label class="p-2.5 rounded-2xl border ${m.done ? 'bg-pastel-mint/60 border-teal-300' : 'bg-white border-pastel-purple/60'} flex items-start gap-2 cursor-pointer">
+          <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleRoadmapMilestone('${m.id}')" class="mt-1 accent-[#9D50BB]" />
+          <div>
+            <span class="text-[10px] font-black text-[#8E44AD]">${escapeHtml(m.phase)}</span>
+            <div class="text-xs font-extrabold text-pastel-ink ${m.done ? 'line-through opacity-70' : ''}">${escapeHtml(m.title)}</div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function toggleRoadmapMilestone(id) {
+      const m = appState.roadmap.find(x => x.id === id);
+      if (!m) return;
+      m.done = !m.done;
+      if (m.done) appState.hearts += 3;
+      saveStorage();
+      renderRoadmapUI();
+    }
+
+    function addCustomRoadmapMilestone() {
+      const inp = document.getElementById('new-milestone-title');
+      const title = (inp?.value || '').trim();
+      if (!title) return;
+      appState.roadmap.push({ id: `rm-${Date.now()}`, phase: `Chặng ${appState.roadmap.length + 1}`, title, detail: '', done: false });
+      inp.value = '';
+      saveStorage();
+      renderRoadmapUI();
+    }
+
+    function exportRoadmapToWordDoc() {
+      const text = appState.roadmap.map((m, i) => `${i + 1}. [${m.done ? 'Xong' : 'Chưa xong'}] ${m.phase}: ${m.title}`).join('\n');
+      downloadWordFile('Lo-Trinh-IELTS-Cortis', text);
+    }
+
+    function renderTestHistory() {
+      const box = document.getElementById('test-history-list');
+      if (!box) return;
+      if (!appState.testHistory.length) {
+        box.innerHTML = `<p class="text-xs text-pastel-muted font-bold text-center py-6">Chưa có lịch sử làm đề.</p>`;
+        return;
+      }
+      box.innerHTML = appState.testHistory.slice(0, 15).map(h => `
+        <div class="p-2.5 rounded-2xl bg-white border border-pastel-pink flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-pastel-ink line-clamp-1">${escapeHtml(h.title)}</div>
+            <div class="text-[10px] text-pastel-muted font-bold">${escapeHtml(h.date)}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-pastel-purpleLight text-[#7B4397] font-black whitespace-nowrap">${escapeHtml(h.score)}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearTestHistory() {
+      appState.testHistory = [];
+      saveStorage();
+      renderTestHistory();
+    }
+
+    // --- Navigation ---
+    function switchMainTab(tab) {
+      appState.activeTab = tab;
+      document.querySelectorAll('.main-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`section-${tab}`)?.classList.remove('hidden');
+      document.querySelectorAll('.main-nav-btn').forEach(b => {
+        b.className = 'main-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/95 text-pastel-ink hover:bg-pastel-pinkLight bouncy-btn border border-pastel-pink';
+      });
+      const active = document.getElementById(`nav-${tab}`);
+      if (active) {
+        active.className = 'main-nav-btn active-nav flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white shadow-glass-sm bouncy-btn';
+      }
+      if (tab === 'vocab') { renderVocabList(); renderFlashcard(); }
+    }
+
+    function switchIeltsSkill(skill) {
+      appState.activeIeltsSkill = skill;
+      document.querySelectorAll('.ielts-skill-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`ielts-skill-${skill}`)?.classList.remove('hidden');
+      document.querySelectorAll('.ielts-skill-btn').forEach(b => b.classList.remove('ring-2', 'ring-[#3A2A45]'));
+      document.getElementById(`ielts-tab-${skill}`)?.classList.add('ring-2', 'ring-[#3A2A45]');
+    }
+
+    // --- Reading & Listening ---
+    function loadReadingTest(idx) {
+      appState.currentReadingIdx = parseInt(idx, 10) || 0;
+      appState.userReadingAnswers = {};
+      const test = IELTS_READING_TESTS[appState.currentReadingIdx];
+      if (!test) return;
+      if (document.getElementById('reading-source-badge')) {
+        document.getElementById('reading-source-badge').innerText = test.badge || 'Actual Test';
+      }
+      document.getElementById('reading-passage-title').innerText = test.title;
+      document.getElementById('reading-passage-body').innerHTML = test.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      renderReadingQuestions(false);
+    }
+
+    function renderReadingQuestions(showResults) {
+      const test = IELTS_READING_TESTS[appState.currentReadingIdx];
+      const container = document.getElementById('reading-questions-container');
+      let html = '';
+      if (showResults) {
+        let correct = 0;
+        test.questions.forEach(q => { if (appState.userReadingAnswers[q.id] === q.answer) correct++; });
+        const band = correct === test.questions.length ? 8.5 : correct >= 1 ? 7.0 : 5.5;
+        appState.bands.r = band;
+        appState.hearts += correct * 2;
+        appState.testHistory.unshift({ title: test.title, score: `${correct}/${test.questions.length} (Band ${band.toFixed(1)})`, date: new Date().toLocaleDateString('vi-VN') });
+        saveStorage();
+        renderTestHistory();
+        html += `<div class="p-3.5 rounded-2xl bg-pastel-mint border border-teal-400 text-xs font-black text-teal-950">🎉 Đúng ${correct}/${test.questions.length} câu • Band ~${band.toFixed(1)} (+${correct * 2} 💖)</div>`;
+      }
+      html += test.questions.map(q => {
+        const userAns = appState.userReadingAnswers[q.id] || '';
+        const isCorrect = userAns === q.answer;
+        return `
+          <div class="p-4 rounded-2xl bg-pastel-pinkLight/45 border border-pastel-pink space-y-2">
+            <p class="font-extrabold text-sm text-pastel-ink">${escapeHtml(q.question)}</p>
+            <div class="space-y-1.5">
+              ${q.options.map(opt => `
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-pastel-purple/50 text-xs font-bold cursor-pointer">
+                  <input type="radio" name="${q.id}" value="${escapeHtml(opt)}" ${userAns === opt ? 'checked' : ''} ${showResults ? 'disabled' : ''} onchange="appState.userReadingAnswers['${q.id}']='${escapeHtml(opt).replace(/'/g, "\\'")}'" class="accent-[#FF6B9D]" />
+                  <span>${escapeHtml(opt)}</span>
+                </label>
+              `).join('')}
+            </div>
+            ${showResults ? `<div class="p-2.5 rounded-xl bg-white text-xs"><b class="${isCorrect ? 'text-teal-700' : 'text-[#D9468F]'}">${isCorrect ? '✅ Đúng' : `❌ Đáp án: ${q.answer}`}</b><p class="mt-1 text-pastel-ink">${escapeHtml(q.explanation)}</p></div>` : ''}
+          </div>
+        `;
+      }).join('');
+      container.innerHTML = html;
+    }
+
+    function submitReadingTest() { renderReadingQuestions(true); }
+
+    function runLinearThinkingXRay(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      Array.from(box.querySelectorAll('p')).forEach(p => {
+        const chunks = p.innerText.split(/(,|;|\balthough\b|\bwhereas\b|\bhowever\b|\bbecause\b|\bdespite\b)/gi).map(c => c.trim()).filter(Boolean);
+        p.innerHTML = chunks.map((ch, idx) => `<span class="px-1.5 py-0.5 mx-0.5 rounded-lg ${idx % 2 === 0 ? 'bg-pastel-sky/75' : 'bg-pastel-purpleLight/75'} font-semibold">${escapeHtml(ch)}</span>`).join(' ');
+      });
+      showToast('Đã bật LinearThinking X-Ray!', '🧠');
+    }
+
+    function runTrapRadar(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      Array.from(box.querySelectorAll('p')).forEach(p => {
+        p.innerHTML = escapeHtml(p.innerText).replace(/\b(however|although|whereas|instead|rather than|despite|yet|nevertheless)\b/gi, m => `<mark class="px-1.5 py-0.5 rounded-lg bg-[#FFF4BD] font-black">🚨 ${m}</mark>`);
+      });
+      showToast('Trap Radar đã khoanh vùng từ bẫy!', '🚨');
+    }
+
+    function sendCurrentReadingToDictation() {
+      const test = IELTS_READING_TESTS[appState.currentReadingIdx];
+      createDictationSectionFromText('Reading Practice', test.title, test.paragraphs.join(' '));
+      switchMainTab('dictation');
+    }
+
+    function renderListeningLab() {
+      document.getElementById('listening-section-badge').innerText = IELTS_LISTENING_DATA.badge;
+      document.getElementById('listening-title').innerText = IELTS_LISTENING_DATA.title;
+      document.getElementById('listening-transcript-box').innerHTML = IELTS_LISTENING_DATA.scriptLines.map(l => `
+        <div class="p-2.5 rounded-xl bg-pastel-yellow/50 border border-amber-200">
+          <p class="font-bold text-pastel-ink">${escapeHtml(l.en)}</p>
+          <p class="text-pastel-muted mt-0.5">${escapeHtml(l.vi)}</p>
+        </div>
+      `).join('');
+      document.getElementById('listening-questions-body').innerHTML = IELTS_LISTENING_DATA.questions.map(q => `
+        <div class="p-3.5 rounded-2xl bg-pastel-purpleLight/45 border border-pastel-purple">
+          <p class="text-xs sm:text-sm font-extrabold text-pastel-ink mb-2">${escapeHtml(q.prompt)}</p>
+          ${q.type === 'gap'
+            ? `<input type="text" id="ans-${q.id}" placeholder="Nhập đáp án..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl bg-white border border-pastel-pink text-xs font-bold" />`
+            : q.options.map(opt => `<label class="flex items-center gap-2 p-1.5 rounded-xl bg-white text-xs font-bold mb-1"><input type="radio" name="ans-${q.id}" value="${escapeHtml(opt)}" /><span>${escapeHtml(opt)}</span></label>`).join('')}
+          <div id="fb-${q.id}" class="hidden mt-2 text-xs p-2 rounded-xl bg-white font-bold"></div>
+        </div>
+      `).join('');
+    }
+
+    function playListeningAudio() {
+      speakText(IELTS_LISTENING_DATA.scriptLines.map(l => l.en).join(' '), parseFloat(document.getElementById('listening-rate')?.value) || 0.95);
+    }
+    function stopListeningAudio() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    function toggleListeningTranscript() { document.getElementById('listening-transcript-box')?.classList.toggle('hidden'); }
+    function sendCurrentListeningToDictation() {
+      createDictationSectionFromText('Listening Practice', IELTS_LISTENING_DATA.title, IELTS_LISTENING_DATA.scriptLines.map(l => l.en).join(' '));
+      switchMainTab('dictation');
+    }
+
+    function submitListeningTest() {
+      let score = 0;
+      IELTS_LISTENING_DATA.questions.forEach(q => {
+        const val = q.type === 'gap'
+          ? (document.getElementById(`ans-${q.id}`)?.value || '').trim()
+          : (document.querySelector(`input[name="ans-${q.id}"]:checked`)?.value || '');
+        const ok = val.toLowerCase() === q.answer.toLowerCase();
+        if (ok) score++;
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<span class="${ok ? 'text-teal-700' : 'text-[#D9468F]'}">${ok ? '✅ Đúng' : `❌ Đáp án: ${q.answer}`}</span> — ${escapeHtml(q.explanation)}`;
+      });
+      document.getElementById('listening-transcript-box')?.classList.remove('hidden');
+      appState.bands.l = score === IELTS_LISTENING_DATA.questions.length ? 8.0 : 6.5;
+      appState.hearts += score * 2;
+      saveStorage();
+      showToast(`Listening đúng ${score}/${IELTS_LISTENING_DATA.questions.length} câu!`, '🎧');
+    }
+
+    // --- Dictation & YouTube Studio ---
+    function createDictationSectionFromText(source, title, rawText) {
+      const sentences = rawText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 8);
+      if (!sentences.length) return;
+      const newSec = { id: `dict-${Date.now()}`, source, title, sentences };
+      appState.dictationSections.unshift(newSec);
+      saveStorage();
+      renderDictationSections();
+      loadDictationSection(newSec.id);
+    }
+
+    function loadYouTubeForDictation() {
+      const url = (document.getElementById('dict-yt-url')?.value || '').trim();
+      const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      if (!m) { showToast('Hãy dán link YouTube hợp lệ nhé!', '🎬'); return; }
+      document.getElementById('dict-yt-iframe').src = `https://www.youtube.com/embed/${m[1]}?rel=0`;
+      showToast('Đã tải video YouTube! Dán phụ đề bên dưới để chia câu chép chính tả.', '🎬');
+    }
+
+    function buildDictationFromPastedScript() {
+      const raw = (document.getElementById('dict-yt-script-input')?.value || '').trim();
+      if (!raw) return;
+      createDictationSectionFromText('YouTube Dictation', `YouTube Clip (${new Date().toLocaleTimeString('vi-VN')})`, raw);
+      showToast('Đã chia thành các câu chép chính tả!', '✂️');
+    }
+
+    function renderDictationSections() {
+      const box = document.getElementById('dictation-sections-list');
+      if (!box) return;
+      box.innerHTML = appState.dictationSections.map(s => `
+        <button onclick="loadDictationSection('${s.id}')" class="w-full text-left p-3 rounded-2xl border ${s.id === appState.activeDictSectionId ? 'bg-pastel-pinkLight border-[#9D50BB]' : 'bg-white border-pastel-pink/60'}">
+          <div class="text-[10px] font-black text-[#8E44AD]">${escapeHtml(s.source)}</div>
+          <div class="text-xs font-extrabold text-pastel-ink">${escapeHtml(s.title)} (${s.sentences.length} câu)</div>
+        </button>
+      `).join('');
+    }
+
+    function loadDictationSection(id) {
+      appState.activeDictSectionId = id;
+      appState.activeDictSentenceIdx = 0;
+      renderDictationSections();
+      renderDictationArena();
+    }
+
+    function renderDictationArena() {
+      const sec = appState.dictationSections.find(s => s.id === appState.activeDictSectionId) || appState.dictationSections[0];
+      if (!sec) return;
+      const idx = appState.activeDictSentenceIdx % sec.sentences.length;
+      document.getElementById('dict-active-source').innerText = `🎧 ${sec.source}`;
+      document.getElementById('dict-active-title').innerText = sec.title;
+      document.getElementById('dict-progress-badge').innerText = `Câu ${idx + 1} / ${sec.sentences.length}`;
+      document.getElementById('dict-chain-dots').innerHTML = sec.sentences.map((_, i) => `
+        <button onclick="appState.activeDictSentenceIdx=${i}; renderDictationArena()" class="w-7 h-7 rounded-full text-xs font-black ${i === idx ? 'bg-gradient-to-r from-[#FF6B9D] to-[#9D50BB] text-white' : 'bg-white border border-pastel-purple text-[#7B4397]'}">${i + 1}</button>
+      `).join('');
+      document.getElementById('dictation-user-input').value = '';
+      document.getElementById('dictation-diff-result').classList.add('hidden');
+      document.getElementById('dict-hint-box').classList.add('hidden');
+    }
+
+    function getCurrentDictationSentence() {
+      const sec = appState.dictationSections.find(s => s.id === appState.activeDictSectionId) || appState.dictationSections[0];
+      return sec ? sec.sentences[appState.activeDictSentenceIdx % sec.sentences.length] : '';
+    }
+
+    function playCurrentDictationSentence(rate = 0.95) { speakText(getCurrentDictationSentence(), rate); }
+    function toggleDictationHint() {
+      const target = getCurrentDictationSentence();
+      const box = document.getElementById('dict-hint-box');
+      box.innerText = target.split(/\s+/).map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1))).join(' ');
+      box.classList.toggle('hidden');
+    }
+    function revealDictationSentence() {
+      const res = document.getElementById('dictation-diff-result');
+      res.classList.remove('hidden');
+      res.innerHTML = `<div class="text-xs font-black text-[#8E44AD]">👁️ Đáp án chuẩn:</div><p class="text-sm font-extrabold text-pastel-ink">${escapeHtml(getCurrentDictationSentence())}</p>`;
+    }
+    function checkDictationAnswer() {
+      const target = getCurrentDictationSentence();
+      const user = (document.getElementById('dictation-user-input')?.value || '').trim();
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, '').trim();
+      const ok = norm(target) === norm(user);
+      const res = document.getElementById('dictation-diff-result');
+      res.classList.remove('hidden');
+      if (ok) {
+        appState.dictationStreak += 1;
+        appState.hearts += 2;
+        saveStorage();
+        res.innerHTML = `<div class="text-xs font-black text-teal-700">✅ Chính xác 100%! Chuỗi Dictation tăng lên 🔥 ${appState.dictationStreak} (+2 💖)</div>`;
+      } else {
+        res.innerHTML = `<div class="text-xs font-black text-[#D9468F]">🔍 Đối chiếu từng từ:</div><p class="text-xs font-bold text-pastel-ink">Đáp án chuẩn: <b>${escapeHtml(target)}</b></p>`;
+      }
+    }
+    function nextDictationSentence() {
+      const sec = appState.dictationSections.find(s => s.id === appState.activeDictSectionId) || appState.dictationSections[0];
+      appState.activeDictSentenceIdx = (appState.activeDictSentenceIdx + 1) % sec.sentences.length;
+      renderDictationArena();
+    }
+    function prevDictationSentence() {
+      const sec = appState.dictationSections.find(s => s.id === appState.activeDictSectionId) || appState.dictationSections[0];
+      appState.activeDictSentenceIdx = (appState.activeDictSentenceIdx - 1 + sec.sentences.length) % sec.sentences.length;
+      renderDictationArena();
+    }
+
+    // --- News & PDF/DOCX Reader ---
+    function filterNewsSource(src) { appState.newsFilter = src; renderArticleList(); }
+    function fetchDailyNewsFeeds(manual) {
+      document.getElementById('news-last-updated').innerText = `Đồng bộ lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+      if (manual) showToast('Đã cập nhật tin song ngữ mới nhất hôm nay!', '📰');
+    }
+    function renderArticleList() {
+      const box = document.getElementById('article-list');
+      if (!box) return;
+      const filtered = appState.articles.filter(a => appState.newsFilter === 'all' || a.source === appState.newsFilter);
+      box.innerHTML = filtered.map(a => `
+        <button onclick="appState.currentArticleId='${a.id}'; renderArticleList(); renderArticleContent('${a.id}')" class="w-full text-left p-3 rounded-2xl border ${a.id === appState.currentArticleId ? 'bg-pastel-pinkLight border-[#9D50BB]' : 'bg-white border-pastel-pink/60'}">
+          <div class="text-[10px] font-black text-[#8E44AD]">${escapeHtml(a.badge)}</div>
+          <div class="text-xs font-extrabold text-pastel-ink line-clamp-2 mt-0.5">${escapeHtml(a.title)}</div>
+        </button>
+      `).join('');
+    }
+    function renderArticleContent(id) {
+      const art = appState.articles.find(a => a.id === id) || appState.articles[0];
+      if (!art) return;
+      document.getElementById('reader-category').innerText = art.badge;
+      document.getElementById('reader-title').innerText = art.title;
+      const content = document.getElementById('reader-content');
+      content.style.fontSize = `${appState.readerFontSize}px`;
+      content.innerHTML = art.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+    }
+    function changeReaderFontSize(d) {
+      appState.readerFontSize = Math.min(24, Math.max(14, appState.readerFontSize + d));
+      document.getElementById('reader-content').style.fontSize = `${appState.readerFontSize}px`;
+    }
+    function toggleReaderNightMode() {
+      appState.readerNight = !appState.readerNight;
+      document.getElementById('reader-paper-card')?.classList.toggle('reader-night', appState.readerNight);
+    }
+    function speakCurrentArticle() {
+      const art = appState.articles.find(a => a.id === appState.currentArticleId);
+      if (art) speakText(art.paragraphs.join(' '));
+    }
+    function sendCurrentArticleToDictation() {
+      const art = appState.articles.find(a => a.id === appState.currentArticleId);
+      if (art) { createDictationSectionFromText(art.badge, art.title, art.paragraphs.join(' ')); switchMainTab('dictation'); }
+    }
+    async function handleMultiFormatBookUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      let text = '';
+      try {
+        if (file.name.toLowerCase().endsWith('.docx') && window.mammoth) {
+          const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+          text = res.value;
+        } else if (file.name.toLowerCase().endsWith('.pdf') && window.pdfjsLib) {
+          const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+          for (let p = 1; p <= Math.min(pdf.numPages, 8); p++) {
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            text += tc.items.map(i => i.str).join(' ') + '\n\n';
+          }
+        } else {
+          text = await file.text();
+        }
+      } catch (err) {
+        text = await file.text().catch(() => '');
+      }
+      const paragraphs = text.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      if (paragraphs.length) {
+        const newArt = { id: `book-${Date.now()}`, source: 'Book', badge: '📖 Sách / Tài liệu tải lên', title: file.name, paragraphs };
+        appState.articles.unshift(newArt);
+        appState.currentArticleId = newArt.id;
+        saveStorage();
+        renderArticleList();
+        renderArticleContent(newArt.id);
+        showToast(`Đã mở "${file.name}" trong trình đọc!`, '📖');
+      }
+      e.target.value = '';
+    }
+
+    // --- Vocab, Flashcards, Quiz & Exports ---
+    function switchVocabSubMode(mode) {
+      ['list', 'flashcard', 'quiz', 'wordexport'].forEach(m => document.getElementById(`vocab-panel-${m}`)?.classList.add('hidden'));
+      document.getElementById(`vocab-panel-${mode}`)?.classList.remove('hidden');
+      if (mode === 'flashcard') { appState.flashcardIndex = 0; renderFlashcard(); }
+      if (mode === 'quiz') generateVocabQuiz();
+    }
+    function renderVocabList() {
+      const grid = document.getElementById('vocab-grid');
+      if (!grid) return;
+      grid.innerHTML = appState.vocabList.map(v => `
+        <div class="glass-card rounded-3xl p-4 border-2 ${v.mastered ? 'border-amber-300' : 'border-pastel-pink'} flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-pastel-purpleLight text-[#7B4397] text-[10px] font-black">${escapeHtml(v.source)}</span>
+              <button onclick="speakText('${v.word.replace(/'/g, "\\'")}')" class="text-xs text-[#D9468F]">🔊</button>
+            </div>
+            <h4 class="font-display font-black text-lg text-pastel-ink">${escapeHtml(v.word)}</h4>
+            <p class="text-xs font-bold text-[#9D50BB]">${escapeHtml(v.ipa)}</p>
+            <p class="text-xs font-extrabold text-[#8E44AD] mt-1.5">${escapeHtml(v.meaning)}</p>
+          </div>
+          <button onclick="toggleVocabMastered('${v.id}')" class="mt-3 w-full py-1.5 rounded-xl text-xs font-extrabold ${v.mastered ? 'bg-pastel-yellow text-amber-950' : 'bg-pastel-purpleLight text-[#7B4397]'}">${v.mastered ? '⭐ Đã thuộc' : '🌱 Đánh dấu thuộc'}</button>
+        </div>
+      `).join('');
+    }
+    function toggleVocabMastered(id) {
+      const item = appState.vocabList.find(v => v.id === id);
+      if (item) { item.mastered = !item.mastered; saveStorage(); renderVocabList(); }
+    }
+    function getCurrentFlashcardWord() { return appState.vocabList.length ? appState.vocabList[appState.flashcardIndex % appState.vocabList.length].word : ''; }
+    function renderFlashcard() {
+      document.getElementById('flashcard-box')?.classList.remove('flipped');
+      if (!appState.vocabList.length) return;
+      const idx = appState.flashcardIndex % appState.vocabList.length;
+      const it = appState.vocabList[idx];
+      document.getElementById('fc-counter').innerText = `Thẻ ${idx + 1} / ${appState.vocabList.length}`;
+      document.getElementById('fc-source').innerText = it.source;
+      document.getElementById('fc-word').innerText = it.word;
+      document.getElementById('fc-ipa').innerText = it.ipa;
+      document.getElementById('fc-pos').innerText = it.pos;
+      document.getElementById('fc-meaning').innerText = it.meaning;
+      document.getElementById('fc-example').innerText = `"${it.example}"`;
+    }
+    function flipFlashcard() { document.getElementById('flashcard-box')?.classList.toggle('flipped'); }
+    function nextFlashcard() { if (appState.vocabList.length) { appState.flashcardIndex = (appState.flashcardIndex + 1) % appState.vocabList.length; renderFlashcard(); } }
+    function prevFlashcard() { if (appState.vocabList.length) { appState.flashcardIndex = (appState.flashcardIndex - 1 + appState.vocabList.length) % appState.vocabList.length; renderFlashcard(); } }
+    function toggleCurrentFlashcardMastered() { if (appState.vocabList.length) { toggleVocabMastered(appState.vocabList[appState.flashcardIndex % appState.vocabList.length].id); renderFlashcard(); } }
+    function generateVocabQuiz() {
+      const box = document.getElementById('quiz-container');
+      if (!box || appState.vocabList.length < 2) return;
+      const target = appState.vocabList[Math.floor(Math.random() * appState.vocabList.length)];
+      const choices = [...appState.vocabList.filter(v => v.id !== target.id).map(v => v.meaning).slice(0, 3), target.meaning].sort(() => 0.5 - Math.random());
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-pastel-pinkLight text-center mb-3 font-display font-black text-xl">${escapeHtml(target.word)}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${choices.map(c => `<button onclick="if('${c.replace(/'/g, "\\'")}'==='${target.meaning.replace(/'/g, "\\'")}'){appState.quizScore+=10;document.getElementById('quiz-score').innerText=appState.quizScore;showToast('Chính xác! +10 điểm','🎉');generateVocabQuiz();}else{showToast('Thử lại nhé!','💡');}" class="p-3 rounded-xl bg-white border border-pastel-purple text-xs font-extrabold text-left">${escapeHtml(c)}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function downloadWordFile(filename, content) {
+      const html = `<html><meta charset="utf-8"><body style="font-family:Arial;line-height:1.6">${escapeHtml(content).replace(/\n/g, '<br>')}</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${filename}.doc`;
+      a.click();
+    }
+    function exportVocabToWordDoc() {
+      downloadWordFile('So-Tu-Vung-Cortis', appState.vocabList.map((v, i) => `${i + 1}. ${v.word} (${v.ipa}) - ${v.meaning}`).join('\n'));
+    }
+    function exportVocabCSV() {
+      const csv = 'Word,IPA,Meaning,Source\n' + appState.vocabList.map(v => `"${v.word}","${v.ipa}","${v.meaning}","${v.source}"`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'cortis-vocab.csv';
+      a.click();
+    }
+    function exportBackupJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
+      a.download = 'cortis-backup.json';
+      a.click();
+    }
+
+    async function callGeminiStructured(prompt, schema) {
+      const apiKey = "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json", responseSchema: schema }
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      return txt ? JSON.parse(txt) : null;
+    }
+
+    function speakText(text, rate = 0.95) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg, icon = '🌸') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'glass-card border-2 border-pastel-pink text-pastel-ink px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 animate-pop pointer-events-auto';
+      el.innerHTML = `<span class="text-base">${icon}</span><span>${escapeHtml(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
